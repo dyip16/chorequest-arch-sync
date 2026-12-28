@@ -1,7 +1,7 @@
 # ChoreQuest -- Zero-Source Codebase Specification
 
-- **Generated (UTC)**: 2026-12-28T15:37:30Z
-- **Parent Repo HEAD**: `6989acf`
+- **Generated (UTC)**: 2026-12-28T15:39:45Z
+- **Parent Repo HEAD**: `0ec040e`
 
 ## Section 1 -- Build, SDK & Dependency Manifests
 
@@ -298,7 +298,7 @@ include(":app")
 | `PUBLIC_SYNC_LOG.md` | 77 |  |
 | `README.md` | 32 |  |
 | `scripts/build_apk.ps1` | 20 |  |
-| `scripts/sync-gemini-spec.ps1` | 530 |  |
+| `scripts/sync-gemini-spec.ps1` | 533 |  |
 | `scripts/verify-project-state.ps1` | 193 |  |
 | `settings.gradle.kts` | 18 |  |
 | `UPGRADE_BACKLOG.md` | 35 |  |

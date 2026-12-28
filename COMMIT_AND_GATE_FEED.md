@@ -1,7 +1,7 @@
 # ChoreQuest -- Commit & Governance Gate Feed
 
-- **Generated (UTC)**: 2026-12-28T15:37:30Z
-- **Parent Repo HEAD**: `6989acf196d96f67f68203852992b167f40c0431`
+- **Generated (UTC)**: 2026-12-28T15:39:45Z
+- **Parent Repo HEAD**: `0ec040ec657f8b09614bd0b69c8aadff82a869de`
 
 ## Live Workspace Status (git status -sb)
 ```text
@@ -21,6 +21,22 @@
 ```
 
 ## Rolling Last 20 Commits
+
+### 0ec040e (2026-12-28T10:39:40-05:00)
+**Subject**: fix(governance): keep PS 5.1 Continue around git fetch/pull in mirror sync
+
+```text
+ scripts/sync-gemini-spec.ps1 | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
+```
+
+### 6bd4850 (2026-12-28T10:39:05-05:00)
+**Subject**: fix(governance): handle git stderr cleanly on PowerShell 5.1 during mirror push
+
+```text
+ scripts/sync-gemini-spec.ps1 | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+```
 
 ### 6989acf (2026-12-28T10:37:26-05:00)
 **Subject**: fix(governance): inherit parent git author identity in mirror staging repo
