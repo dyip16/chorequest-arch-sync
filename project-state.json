@@ -1,0 +1,29 @@
+{
+  "project": {
+    "name": "ChoreQuest",
+    "slug": "chorequest",
+    "localRepoPath": "E:\\Antigravity Projects\\chorequest",
+    "privateRepoUrl": "https://github.com/dyip16/chorequest.git",
+    "publicMirrorUrl": "https://github.com/dyip16/chorequest-arch-sync.git",
+    "siblingPublicTrack": "E:\\Antigravity Projects\\chorequest-public (monitored separately via chorequest-public-arch-sync)",
+    "detectedStack": "Kotlin 2.0.20 + Jetpack Compose (compose-bom 2024.09.00, Material 3) | Gradle 8.7 Kotlin DSL + AGP 8.5.2 | Android compileSdk 35 / targetSdk 35 / minSdk 26 | play-services-auth 21.2.0 (AccountManager + GoogleAuthUtil) + OkHttp 4.12.0 (Google Sheets v4 & Drive v3 REST) + kotlinx-serialization-json 1.7.3 + Coil 2.7.0 + WorkManager 2.9.1",
+    "targetPlatform": "Android 17 OS compatibility | Google Pixel 6-10 Series (Tensor G1-G5, arm64-v8a)",
+    "dataBackend": "Parent-Owned Shared Google Drive Spreadsheet (Parent + Spouse + Children Access)",
+    "verificationCommand": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/verify-project-state.ps1",
+    "discoveredTestCommand": "none (no app/src/test unit-test suite configured yet)",
+    "appVersion": "0.14",
+    "lastUpdated": "2026-12-28"
+  },
+  "backlog": [
+    {
+      "id": "bl-001",
+      "title": "Bootstrap Box 0 -- Dual-Agent Zero-Source Architecture Mirror & Governance Setup",
+      "category": "Architecture & Governance",
+      "priority": "high",
+      "status": "done",
+      "createdAt": "2026-12-28",
+      "updatedAt": "2026-12-28",
+      "notes": "Discovered Android Kotlin 2.0.20 + Jetpack Compose (compose-bom 2024.09.00) project built with Gradle 8.7 / AGP 8.5.2 (compileSdk=35, targetSdk=35, minSdk=26, versionName=0.14, versionCode=14). Inventory: 32 Kotlin source files, 1 Apps Script file, 7 Android XML resources, 0 unit-test files; 5 monoliths >800 lines (ChoreQuestViewModel.kt 2106L, SheetsRepository.kt 1349L, PixelCharacterCanvas.kt 1310L, StatusScreen.kt 894L, ParentApprovalScreen.kt 862L). Auth & data layer uses Android OS AccountManager.newChooseAccountIntent + GoogleAuthUtil.getToken (play-services-auth 21.2.0) with OkHttp 4.12.0 against Google Sheets API v4 and Drive API v3, loading the Spreadsheet ID from gitignored local.properties via BuildConfig. Verified private repo dyip16/chorequest (isPrivate=true), hardened .gitignore, authored docs/MASTER_ARCHITECTURE.md, docs/project-state.json, scripts/verify-project-state.ps1, and scripts/sync-gemini-spec.ps1, passed all verification gates, and published zero-source mirror to dyip16/chorequest-arch-sync."
+    }
+  ]
+}

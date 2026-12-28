@@ -1,0 +1,99 @@
+# ChoreQuest -- Master Architecture & Dual-Agent Governance Specification
+
+> **Repository**: Private Family Edition (`E:\Antigravity Projects\chorequest` -> `https://github.com/dyip16/chorequest.git`, branch `main`)
+> **Public Architecture Mirror**: Zero-source telemetry snapshot published via `scripts/sync-gemini-spec.ps1` to `https://github.com/dyip16/chorequest-arch-sync.git`
+> **Last Updated**: 2026-12-28 (`v0.14` / `versionCode = 14`)
+
+---
+
+## 1. System Overview & Core Product Scope
+
+ChoreQuest is a native Android 1990s SNES / *Earthbound*-inspired family chore RPG application backed by a **Parent-owned Google Drive Spreadsheet** (`Google Sheets API v4` + `Google Drive API v3`) shared across Parent, Spouse, and Children Google accounts.
+
+Core functional capabilities:
+- **Quest Board & Task Reservations**: Kids claim chores with check-before-write reservation guards (`Quests` tab), weekly completion locks with idempotent Monday rollovers, seasonal chore filtering, and priority sorting (`WK BONUS`, `$ EARNED`, `TIME`).
+- **Parent Approval & Proof Verification**: Kids submit completed chores (with optional Drive-hosted proof photos); parents approve, auto-approve their own chores, or send chores back for redo.
+- **RPG Progression & Battles**: Post-approval monster encounters across 5 tiers, weekly cooperative Boss Raids, 64x64 pixel-art avatar customization, Level 10 Rebirth with XP carryover, and GP reward redemptions.
+- **Unified Financial Waterfall**: Earnings flow deterministically through Monthly Allotment -> Active Long-Term Goal -> `BankedNextMonth` surplus, with automatic 1st-of-month rollover, per-player Goal Request approval, and kid surplus allocation choices.
+- **Parent Notifications & OTA Updates**: Shared `Notifications` tab (`ACTIVE` -> `ARCHIVED` with 90-day auto-prune), ~15-minute `WorkManager` background polling (`ParentNotificationWorker`), and in-app Google Drive OTA APK updates (`AppUpdateManager` + `PackageReplacedReceiver`).
+
+---
+
+## 2. Discovered Tech Stack & Repository Baseline
+
+- **Primary Language**: Kotlin `2.0.20` (JVM target `17`, `kotlin.code.style=official`)
+- **UI Framework**: Jetpack Compose (`androidx.compose:compose-bom:2024.09.00`, Material 3, Material Icons Extended, custom Compose `Canvas` pixel-art sprites and chiptune audio synthesis)
+- **Build System**: Gradle `8.7` (Kotlin DSL) + Android Gradle Plugin `8.5.2` (`android.useAndroidX=true`, `android.nonTransitiveRClass=true`)
+- **Current Android SDK Levels**:
+  - `compileSdk = 35`
+  - `targetSdk = 35`
+  - `minSdk = 26`
+  - `applicationId = "com.family.chorequest"`
+  - `versionName = "0.14"` / `versionCode = 14` (strict 1-to-1 versioning rule)
+- **Google Auth, Sheets & Drive Integration**:
+  - `com.google.android.gms:play-services-auth:21.2.0` via native Android OS `AccountManager.newChooseAccountIntent("com.google")` + `GoogleAuthUtil.getToken` + `UserRecoverableAuthException` consent recovery (`spreadsheets` + `drive` OAuth2 scopes; zero hardcoded OAuth client IDs in source)
+  - `com.squareup.okhttp3:okhttp:4.12.0` for direct Google Sheets API v4 & Google Drive API v3 REST calls
+  - `org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3` & `kotlinx-coroutines-android:1.8.1`
+  - `io.coil-kt:coil-compose:2.7.0` for authenticated proof-photo rendering
+  - `androidx.work:work-runtime-ktx:2.9.1` for periodic background Parent notifications
+- **Repository Directory Map & Source Baseline**:
+  - `app/src/main/java/com/family/chorequest/` (32 `.kt` source files across `audio/`, `data/`, `notifications/`, `pixel/`, `ui/`, `ui/components/`, `ui/screens/`, `updater/`)
+  - `app/src/main/res/` (7 Android XML resource files)
+  - `apps-script/weekly_rollover.gs` (157 lines, Google Apps Script helper)
+  - `docs/` (`MASTER_ARCHITECTURE.md`, `project-state.json`)
+  - `scripts/` (`build_apk.ps1`, `verify-project-state.ps1`, `sync-gemini-spec.ps1`)
+  - **Known Monoliths (`> 800` lines — require targeted reads)**:
+    - `app/src/main/java/com/family/chorequest/ui/ChoreQuestViewModel.kt` (2,106 lines; `> 2,000` lines — split new self-contained subsystems into companion files)
+    - `app/src/main/java/com/family/chorequest/data/SheetsRepository.kt` (1,349 lines)
+    - `app/src/main/java/com/family/chorequest/pixel/PixelCharacterCanvas.kt` (1,310 lines)
+    - `app/src/main/java/com/family/chorequest/ui/screens/StatusScreen.kt` (894 lines)
+    - `app/src/main/java/com/family/chorequest/ui/screens/ParentApprovalScreen.kt` (862 lines)
+- **CLI Verification & Build Commands**:
+  - Fast governance & security gate (`< 3s`, zero compiler build): `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/verify-project-state.ps1`
+  - Architecture mirror publish: `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/sync-gemini-spec.ps1`
+  - Unit tests / lint: No JVM unit test suite (`app/src/test/`) is configured yet (`./gradlew testDebugUnitTest` / `lintDebug` can be added in a future backlog ticket).
+  - Manual APK build (run ONLY when explicitly requested, never during bootstrap/seeding): `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build_apk.ps1`
+
+---
+
+## 3. Hardware & OS Compatibility Locks
+
+- **Target OS**: **Android 17 compatibility** (`API 37` target readiness when SDK 37 is adopted; current baseline `compileSdk = 35` / `targetSdk = 35` with backward-compatible `minSdk = 26` covering all active family devices).
+- **Target Hardware Matrix**: Google **Pixel 6, 6a, 6 Pro, 7, 7a, 7 Pro, 8, 8a, 8 Pro, 9, 9a, 9 Pro / XL / Fold, and Pixel 10 series** (`arm64-v8a`, Tensor G1 through Tensor G5).
+- **Display & UI Invariants**:
+  - Edge-to-edge `WindowInsets` (`safeDrawingPadding()`), adaptive display density / camera cutout handling, and foldable/large-screen layout resilience without clipping SNES window frames or bottom bars.
+
+---
+
+## 4. Security, Credential & Dual-Repo Isolation Invariants
+
+- **Zero Secrets or Family PII in Tracked Repo or Public Mirror**:
+  - Never commit or export OAuth client secrets (`GOCSPX-*`), GCP API keys (`AIza*`), OAuth Client IDs (`*.apps.googleusercontent.com`), Google Spreadsheet/Drive IDs, keystore files (`*.jks`, `*.keystore`, `*.p12`, `*.pem`), `google-services.json`, `.env*`, or family names/emails into Git or the `chorequest-arch-sync` public mirror.
+- **Externalized Local Configuration**:
+  - Environment-specific identifiers (`CHOREQUEST_SPREADSHEET_ID` in gitignored `local.properties`, local signing keystores, and `PRIVATE_CONFIG.local.md`) remain strictly untracked on disk so core source code stays cleanly separable from personal family data.
+  - `scripts/sync-gemini-spec.ps1` enforces multi-pattern PII/secret redaction and a final pre-push secret scan before pushing to `chorequest-arch-sync`.
+- **Workspace Isolation**:
+  - `E:\Antigravity Projects\chorequest-public` is a separate public-hardened sibling project monitored by an independent Gemini Architect instance (`chorequest-public-arch-sync`).
+  - Tickets executed in `E:\Antigravity Projects\chorequest` must NEVER read, modify, or cross-contaminate `E:\Antigravity Projects\chorequest-public` unless explicitly authorized by the user.
+
+---
+
+## 5. Permanent Dual-Agent Governance Charter
+
+ChoreQuest operates under a **Gemini Macro System Architect + Antigravity Local Executor** dual-agent model:
+
+1. **Backlog Single Source of Truth**:
+   - All engineering tickets are tracked in `docs/project-state.json` using sequential IDs (`bl-001`, `bl-002`, ...) with statuses `todo`, `in_progress`, or `done`.
+2. **Two-Phase Box Execution**:
+   - **Box 1 (Idempotent Fast Seeder)**: `SEED ONLY -- DO NOT EXECUTE YET` — records planned tickets in `docs/project-state.json` with `0` compiler builds.
+   - **Box 2+ (Individual Execution Boxes)**: Implements one scoped ticket at a time, updates `docs/project-state.json` and `docs/MASTER_ARCHITECTURE.md` as needed, verifies gates, commits cleanly, and publishes the zero-source mirror.
+3. **Token-Lean & Anti-Timeout Protocol**:
+   - **Targeted Reads on Large Files (`> 800` lines)**: Read at most `<= 140` header lines plus `+-45` lines around target symbols; never read Line 1..EOF on monoliths.
+   - **Monolith Decomposition Rule (`> 2,000` lines)**: Split new self-contained subsystems off files exceeding 2,000 lines (such as `ChoreQuestViewModel.kt`) into modular companion files rather than growing the monolith.
+   - **Main-Agent CLI Execution Only**: Run all external binaries (`git`, `gh`, `powershell`, `pwsh`, `gradlew`, `npm`, `flutter`, `python`) directly in the main agent (never via subagents) and filter noisy output.
+   - **Manual Packaging Only**: Heavy APK/AAB builds and device deployments are run only when explicitly requested.
+   - **Strict File Encodings**:
+     - `docs/project-state.json`, `docs/MASTER_ARCHITECTURE.md`, `.gitignore`, and source code: **UTF-8 without BOM**, `\n` LF line endings.
+     - `scripts/*.ps1`: **UTF-8 with BOM** (`0xEF 0xBB 0xBF`) and **pure 7-bit ASCII characters only** so both Windows PowerShell 5.1 and PowerShell 7 parse cleanly.
+4. **End-of-Ticket Mirror Publication**:
+   - After committing and pushing to private `origin/main` (`https://github.com/dyip16/chorequest.git`) and confirming a clean `git status -sb`, run `scripts/sync-gemini-spec.ps1` to publish the sanitized zero-source telemetry snapshot to `https://github.com/dyip16/chorequest-arch-sync.git`.

@@ -1,0 +1,161 @@
+# ChoreQuest -- Commit & Governance Gate Feed
+
+- **Generated (UTC)**: 2026-12-28T15:37:30Z
+- **Parent Repo HEAD**: `6989acf196d96f67f68203852992b167f40c0431`
+
+## Live Workspace Status (git status -sb)
+```text
+## main...origin/main
+```
+
+## Latest Verification Gate Output (verify-project-state.ps1)
+```text
+[PASS] docs/project-state.json encoding is UTF-8 without BOM
+[PASS] docs/project-state.json project metadata valid (ChoreQuest)
+[PASS] docs/project-state.json backlog schema valid (1 items: done=1, in_progress=0, todo=0)
+[PASS] docs/MASTER_ARCHITECTURE.md exists and is UTF-8 without BOM
+[PASS] All 3 scripts/*.ps1 files use UTF-8 with BOM and pure 7-bit ASCII
+[PASS] git ls-files clean: zero prohibited credential or keystore files tracked
+[PASS] Governance docs secret scan clean (zero raw GCP keys, OAuth secrets, or Client IDs)
+[PASS] All governance gates passed | Backlog summary: done=1 in_progress=0 todo=0
+```
+
+## Rolling Last 20 Commits
+
+### 6989acf (2026-12-28T10:37:26-05:00)
+**Subject**: fix(governance): inherit parent git author identity in mirror staging repo
+
+```text
+ scripts/sync-gemini-spec.ps1 | 6 ++++++
+ 1 file changed, 6 insertions(+)
+```
+
+### 96510e0 (2026-12-28T10:34:29-05:00)
+**Subject**: chore(governance): Bootstrap Box 0 dual-agent architecture mirror & verification gates
+
+```text
+ .gitignore                       |  24 +-
+ docs/MASTER_ARCHITECTURE.md      |  99 ++++++++
+ docs/project-state.json          |  29 +++
+ scripts/build_apk.ps1            |   2 +-
+ scripts/sync-gemini-spec.ps1     | 524 +++++++++++++++++++++++++++++++++++++++
+ scripts/verify-project-state.ps1 | 193 ++++++++++++++
+ 6 files changed, 867 insertions(+), 4 deletions(-)
+```
+
+### 106cc61 (2026-12-27T17:36:14-05:00)
+**Subject**: docs: propagate v0.14 Google Cloud Console & OAuth collision rules to PUBLIC_SYNC_LOG
+
+```text
+ PROJECT_CONTEXT.md |  9 ++++++---
+ PUBLIC_SYNC_LOG.md | 26 +++++++++++++++++++-------
+ 2 files changed, 25 insertions(+), 10 deletions(-)
+```
+
+### 66741b9 (2026-12-27T16:43:21-05:00)
+**Subject**: Release v0.14 (versionCode 14): Direct OS AccountManager + GoogleAuthUtil auth (fixes Code 8 / 12500 without Web Client ID)
+
+```text
+ PUBLIC_SYNC_LOG.md                                 |   9 +-
+ UPGRADE_BACKLOG.md                                 |   8 +-
+ app/build.gradle.kts                               |   4 +-
+ .../java/com/family/chorequest/MainActivity.kt     |  17 +-
+ .../family/chorequest/data/GoogleAuthManager.kt    | 238 +++++++--------------
+ .../java/com/family/chorequest/data/LocalPrefs.kt  |   7 +
+ .../notifications/ParentNotificationWorker.kt      |   7 +-
+ .../family/chorequest/ui/ChoreQuestViewModel.kt    | 167 ++++++---------
+ 8 files changed, 164 insertions(+), 293 deletions(-)
+```
+
+### d63ba86 (2026-12-27T16:24:43-05:00)
+**Subject**: Release v0.13 (versionCode 13): Migrate to modern Identity AuthorizationClient (fixes Google Sign-In 12500)
+
+```text
+ PUBLIC_SYNC_LOG.md                                 |   9 +-
+ UPGRADE_BACKLOG.md                                 |   8 +-
+ app/build.gradle.kts                               |   4 +-
+ .../java/com/family/chorequest/MainActivity.kt     |  11 +-
+ .../family/chorequest/data/GoogleAuthManager.kt    | 246 +++++++++++++--------
+ .../notifications/ParentNotificationWorker.kt      |   9 +-
+ .../family/chorequest/ui/ChoreQuestViewModel.kt    | 147 ++++++++----
+ 7 files changed, 284 insertions(+), 150 deletions(-)
+```
+
+### 1d50f45 (2026-12-27T16:13:43-05:00)
+**Subject**: Release v0.12 (versionCode 12): OAuth diagnostics, reward cancel alert sync, banked surplus choice
+
+```text
+ PUBLIC_SYNC_LOG.md                                 |  11 +-
+ UPGRADE_BACKLOG.md                                 |  10 +-
+ app/build.gradle.kts                               |   4 +-
+ .../java/com/family/chorequest/MainActivity.kt     |  11 +-
+ .../family/chorequest/data/GoogleAuthManager.kt    |  63 +++++-
+ .../com/family/chorequest/data/SheetsRepository.kt |  40 +++-
+ .../family/chorequest/ui/ChoreQuestViewModel.kt    | 129 ++++++++++--
+ .../chorequest/ui/screens/ParentApprovalScreen.kt  | 226 +++++++++++++--------
+ .../family/chorequest/ui/screens/StatusScreen.kt   | 101 ++++++++-
+ 9 files changed, 472 insertions(+), 123 deletions(-)
+```
+
+### 919f457 (2026-12-24T21:22:33-05:00)
+**Subject**: Release v0.11 (versionCode 11): surplus banking, monthly rollover, goal approval, rebirth XP carryover & parent notifications
+
+```text
+ PROJECT_CONTEXT.md                                 |   7 +-
+ PUBLIC_SYNC_LOG.md                                 |  33 +-
+ UPGRADE_BACKLOG.md                                 |  57 +---
+ app/build.gradle.kts                               |   7 +-
+ .../java/com/family/chorequest/MainActivity.kt     |  13 +-
+ .../java/com/family/chorequest/data/DemoData.kt    |   6 +-
+ .../java/com/family/chorequest/data/LocalPrefs.kt  |  16 +
+ .../main/java/com/family/chorequest/data/Models.kt | 102 +++++-
+ .../com/family/chorequest/data/SheetsRepository.kt | 372 ++++++++++++++++++---
+ .../notifications/ChoreReminderScheduler.kt        |  27 ++
+ .../notifications/ParentNotificationWorker.kt      |  87 +++++
+ .../family/chorequest/ui/ChoreQuestViewModel.kt    | 277 ++++++++++++---
+ .../chorequest/ui/screens/ActiveChoreScreen.kt     |  13 +-
+ .../ui/screens/CharacterCustomizerScreen.kt        |  12 +-
+ .../chorequest/ui/screens/ParentApprovalScreen.kt  | 162 ++++++++-
+ .../family/chorequest/ui/screens/StatusScreen.kt   | 220 ++++++++++--
+ 16 files changed, 1214 insertions(+), 197 deletions(-)
+```
+
+### ea730c7 (2026-12-24T19:15:04-05:00)
+**Subject**: docs: queue v0.11 upgrades and add PUBLIC_SYNC_LOG.md for public branch tracking
+
+```text
+ PUBLIC_SYNC_LOG.md | 45 +++++++++++++++++++++++++++++++++++++++++++++
+ UPGRADE_BACKLOG.md | 34 +++++++++++++++++++++++++++++++++-
+ 2 files changed, 78 insertions(+), 1 deletion(-)
+```
+
+### 10c497f (2026-12-21T09:25:52-05:00)
+**Subject**: Release v0.10 (versionCode 10): weekly family upgrades & code check fixes
+
+```text
+ PROJECT_CONTEXT.md                                 |  94 +++----
+ README.md                                          |  64 ++---
+ UPGRADE_BACKLOG.md                                 |  48 +---
+ app/build.gradle.kts                               |   4 +-
+ .../java/com/family/chorequest/MainActivity.kt     |   3 +
+ .../java/com/family/chorequest/data/DemoData.kt    |  31 ++-
+ .../main/java/com/family/chorequest/data/Models.kt |  30 ++-
+ .../com/family/chorequest/data/SheetsRepository.kt | 265 ++++++++++++++-----
+ .../family/chorequest/ui/ChoreQuestViewModel.kt    | 120 ++++++---
+ .../chorequest/ui/components/PlayerInfoDialog.kt   |   2 +-
+ .../ui/screens/CharacterCustomizerScreen.kt        |  11 +-
+ .../chorequest/ui/screens/ParentApprovalScreen.kt  |   2 +-
+ .../chorequest/ui/screens/QuestBoardScreen.kt      | 282 +++++++++++++++++----
+ .../family/chorequest/ui/screens/StatusScreen.kt   |  45 +++-
+ apps-script/weekly_rollover.gs                     | 113 ++++++---
+ scripts/build_apk.ps1                              |  20 ++
+ 16 files changed, 780 insertions(+), 354 deletions(-)
+```
+
+### 272672d (2026-12-21T09:15:18-05:00)
+**Subject**: chore: initial sanitized v0.8 baseline
+
+```text
+
+```
+
