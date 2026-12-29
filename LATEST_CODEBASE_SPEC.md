@@ -1,7 +1,7 @@
 # ChoreQuest -- Zero-Source Codebase Specification
 
-- **Generated (UTC)**: 2026-12-29T04:34:29Z
-- **Parent Repo HEAD**: `329be2c`
+- **Generated (UTC)**: 2026-12-29T04:38:35Z
+- **Parent Repo HEAD**: `a474994`
 
 ## Section 1 -- Build, SDK & Dependency Manifests
 
@@ -259,8 +259,8 @@ include(":app")
 | `app/src/main/java/com/family/chorequest/data/DemoData.kt` | 97 |  |
 | `app/src/main/java/com/family/chorequest/data/GoogleAuthManager.kt` | 115 |  |
 | `app/src/main/java/com/family/chorequest/data/LocalPrefs.kt` | 98 |  |
-| `app/src/main/java/com/family/chorequest/data/Models.kt` | 540 |  |
-| `app/src/main/java/com/family/chorequest/data/SheetsRepository.kt` | 1607 | [MONOLITH >800L] |
+| `app/src/main/java/com/family/chorequest/data/Models.kt` | 603 |  |
+| `app/src/main/java/com/family/chorequest/data/SheetsRepository.kt` | 1603 | [MONOLITH >800L] |
 | `app/src/main/java/com/family/chorequest/data/SheetsRepositoryRaidTickets.kt` | 385 |  |
 | `app/src/main/java/com/family/chorequest/MainActivity.kt` | 747 |  |
 | `app/src/main/java/com/family/chorequest/notifications/ChoreReminderScheduler.kt` | 350 |  |
@@ -275,8 +275,9 @@ include(":app")
 | `app/src/main/java/com/family/chorequest/ui/components/BossAttackPopupDialog.kt` | 211 |  |
 | `app/src/main/java/com/family/chorequest/ui/components/ColorWheelDialog.kt` | 263 |  |
 | `app/src/main/java/com/family/chorequest/ui/components/ErrorDialog.kt` | 152 |  |
+| `app/src/main/java/com/family/chorequest/ui/components/MonthlyMoneyBreakdownCard.kt` | 345 |  |
 | `app/src/main/java/com/family/chorequest/ui/components/ParentGrantGpXpDialog.kt` | 328 |  |
-| `app/src/main/java/com/family/chorequest/ui/components/PlayerInfoDialog.kt` | 138 |  |
+| `app/src/main/java/com/family/chorequest/ui/components/PlayerInfoDialog.kt` | 136 |  |
 | `app/src/main/java/com/family/chorequest/ui/components/QuestReturnedDialog.kt` | 160 |  |
 | `app/src/main/java/com/family/chorequest/ui/components/RaidTicketVaultComponents.kt` | 606 |  |
 | `app/src/main/java/com/family/chorequest/ui/components/SpotifyMiniPlayer.kt` | 227 |  |
@@ -284,9 +285,9 @@ include(":app")
 | `app/src/main/java/com/family/chorequest/ui/screens/CharacterCustomizerScreen.kt` | 431 |  |
 | `app/src/main/java/com/family/chorequest/ui/screens/MonsterBattleScreen.kt` | 203 |  |
 | `app/src/main/java/com/family/chorequest/ui/screens/MonsterTierSelectScreen.kt` | 162 |  |
-| `app/src/main/java/com/family/chorequest/ui/screens/ParentApprovalScreen.kt` | 1013 | [MONOLITH >800L] |
+| `app/src/main/java/com/family/chorequest/ui/screens/ParentApprovalScreen.kt` | 1027 | [MONOLITH >800L] |
 | `app/src/main/java/com/family/chorequest/ui/screens/QuestBoardScreen.kt` | 722 |  |
-| `app/src/main/java/com/family/chorequest/ui/screens/StatusScreen.kt` | 933 | [MONOLITH >800L] |
+| `app/src/main/java/com/family/chorequest/ui/screens/StatusScreen.kt` | 930 | [MONOLITH >800L] |
 | `app/src/main/java/com/family/chorequest/updater/AppUpdateManager.kt` | 97 |  |
 | `app/src/main/res/drawable/ic_launcher_background.xml` | 7 |  |
 | `app/src/main/res/drawable/ic_launcher_foreground.xml` | 18 |  |
@@ -297,6 +298,7 @@ include(":app")
 | `app/src/main/res/xml/file_paths.xml` | 5 |  |
 | `app/src/test/java/com/family/chorequest/data/ParentGrantCalculationTest.kt` | 178 |  |
 | `app/src/test/java/com/family/chorequest/data/RaidTicketCodecTest.kt` | 117 |  |
+| `app/src/test/java/com/family/chorequest/data/SignedMonthlyEarningsTest.kt` | 181 |  |
 | `apps-script/weekly_rollover.gs` | 176 |  |
 | `build.gradle.kts` | 6 |  |
 | `docs/MASTER_ARCHITECTURE.md` | 90 |  |
@@ -328,8 +330,8 @@ include(":app")
   - Inbound callers: `app/src/main/java/com/family/chorequest/notifications/ParentNotificationWorker.kt`, `app/src/main/java/com/family/chorequest/ui/ChoreQuestViewModel.kt`
 - `app/src/main/java/com/family/chorequest/data/LocalPrefs.kt` | outbound=0 | inbound=2
   - Inbound callers: `app/src/main/java/com/family/chorequest/notifications/ParentNotificationWorker.kt`, `app/src/main/java/com/family/chorequest/ui/ChoreQuestViewModel.kt`
-- `app/src/main/java/com/family/chorequest/data/Models.kt` | outbound=0 | inbound=19
-  - Inbound callers: `app/src/main/java/com/family/chorequest/MainActivity.kt`, `app/src/main/java/com/family/chorequest/notifications/ChoreReminderScheduler.kt`, `app/src/main/java/com/family/chorequest/notifications/ParentNotificationWorker.kt`, `app/src/main/java/com/family/chorequest/pixel/PixelCharacterCanvas.kt`, `app/src/main/java/com/family/chorequest/pixel/PixelIconCanvas.kt`, `app/src/main/java/com/family/chorequest/ui/ChoreQuestViewModel.kt`, `app/src/main/java/com/family/chorequest/ui/ChoreQuestViewModelGrantsAndTickets.kt`, `app/src/main/java/com/family/chorequest/ui/components/BossAttackPopupDialog.kt`, `app/src/main/java/com/family/chorequest/ui/components/ParentGrantGpXpDialog.kt`, `app/src/main/java/com/family/chorequest/ui/components/PlayerInfoDialog.kt`, `app/src/main/java/com/family/chorequest/ui/components/QuestReturnedDialog.kt`, `app/src/main/java/com/family/chorequest/ui/components/RaidTicketVaultComponents.kt`, `app/src/main/java/com/family/chorequest/ui/screens/ActiveChoreScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/CharacterCustomizerScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/MonsterBattleScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/MonsterTierSelectScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/ParentApprovalScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/QuestBoardScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/StatusScreen.kt`
+- `app/src/main/java/com/family/chorequest/data/Models.kt` | outbound=0 | inbound=20
+  - Inbound callers: `app/src/main/java/com/family/chorequest/MainActivity.kt`, `app/src/main/java/com/family/chorequest/notifications/ChoreReminderScheduler.kt`, `app/src/main/java/com/family/chorequest/notifications/ParentNotificationWorker.kt`, `app/src/main/java/com/family/chorequest/pixel/PixelCharacterCanvas.kt`, `app/src/main/java/com/family/chorequest/pixel/PixelIconCanvas.kt`, `app/src/main/java/com/family/chorequest/ui/ChoreQuestViewModel.kt`, `app/src/main/java/com/family/chorequest/ui/ChoreQuestViewModelGrantsAndTickets.kt`, `app/src/main/java/com/family/chorequest/ui/components/BossAttackPopupDialog.kt`, `app/src/main/java/com/family/chorequest/ui/components/MonthlyMoneyBreakdownCard.kt`, `app/src/main/java/com/family/chorequest/ui/components/ParentGrantGpXpDialog.kt`, `app/src/main/java/com/family/chorequest/ui/components/PlayerInfoDialog.kt`, `app/src/main/java/com/family/chorequest/ui/components/QuestReturnedDialog.kt`, `app/src/main/java/com/family/chorequest/ui/components/RaidTicketVaultComponents.kt`, `app/src/main/java/com/family/chorequest/ui/screens/ActiveChoreScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/CharacterCustomizerScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/MonsterBattleScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/MonsterTierSelectScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/ParentApprovalScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/QuestBoardScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/StatusScreen.kt`
 - `app/src/main/java/com/family/chorequest/data/SheetsRepository.kt` | outbound=0 | inbound=2
   - Inbound callers: `app/src/main/java/com/family/chorequest/notifications/ParentNotificationWorker.kt`, `app/src/main/java/com/family/chorequest/ui/ChoreQuestViewModel.kt`
 - `app/src/main/java/com/family/chorequest/data/SheetsRepositoryRaidTickets.kt` | outbound=0 | inbound=1
@@ -353,8 +355,8 @@ include(":app")
 - `app/src/main/java/com/family/chorequest/pixel/PixelIconCanvas.kt` | outbound=1 | inbound=2
   - Outbound: `app/src/main/java/com/family/chorequest/data/Models.kt`
   - Inbound callers: `app/src/main/java/com/family/chorequest/MainActivity.kt`, `app/src/main/java/com/family/chorequest/ui/screens/QuestBoardScreen.kt`
-- `app/src/main/java/com/family/chorequest/pixel/PixelTheme.kt` | outbound=0 | inbound=16
-  - Inbound callers: `app/src/main/java/com/family/chorequest/MainActivity.kt`, `app/src/main/java/com/family/chorequest/ui/components/BossAttackPopupDialog.kt`, `app/src/main/java/com/family/chorequest/ui/components/ColorWheelDialog.kt`, `app/src/main/java/com/family/chorequest/ui/components/ErrorDialog.kt`, `app/src/main/java/com/family/chorequest/ui/components/ParentGrantGpXpDialog.kt`, `app/src/main/java/com/family/chorequest/ui/components/PlayerInfoDialog.kt`, `app/src/main/java/com/family/chorequest/ui/components/QuestReturnedDialog.kt`, `app/src/main/java/com/family/chorequest/ui/components/RaidTicketVaultComponents.kt`, `app/src/main/java/com/family/chorequest/ui/components/SpotifyMiniPlayer.kt`, `app/src/main/java/com/family/chorequest/ui/screens/ActiveChoreScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/CharacterCustomizerScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/MonsterBattleScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/MonsterTierSelectScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/ParentApprovalScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/QuestBoardScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/StatusScreen.kt`
+- `app/src/main/java/com/family/chorequest/pixel/PixelTheme.kt` | outbound=0 | inbound=17
+  - Inbound callers: `app/src/main/java/com/family/chorequest/MainActivity.kt`, `app/src/main/java/com/family/chorequest/ui/components/BossAttackPopupDialog.kt`, `app/src/main/java/com/family/chorequest/ui/components/ColorWheelDialog.kt`, `app/src/main/java/com/family/chorequest/ui/components/ErrorDialog.kt`, `app/src/main/java/com/family/chorequest/ui/components/MonthlyMoneyBreakdownCard.kt`, `app/src/main/java/com/family/chorequest/ui/components/ParentGrantGpXpDialog.kt`, `app/src/main/java/com/family/chorequest/ui/components/PlayerInfoDialog.kt`, `app/src/main/java/com/family/chorequest/ui/components/QuestReturnedDialog.kt`, `app/src/main/java/com/family/chorequest/ui/components/RaidTicketVaultComponents.kt`, `app/src/main/java/com/family/chorequest/ui/components/SpotifyMiniPlayer.kt`, `app/src/main/java/com/family/chorequest/ui/screens/ActiveChoreScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/CharacterCustomizerScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/MonsterBattleScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/MonsterTierSelectScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/ParentApprovalScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/QuestBoardScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/StatusScreen.kt`
 - `app/src/main/java/com/family/chorequest/ui/ChoreQuestViewModel.kt` | outbound=10 | inbound=1
   - Outbound: `app/src/main/java/com/family/chorequest/audio/ChiptuneSfx.kt`, `app/src/main/java/com/family/chorequest/data/AppErrorHandler.kt`, `app/src/main/java/com/family/chorequest/data/DemoData.kt`, `app/src/main/java/com/family/chorequest/data/GoogleAuthManager.kt`, `app/src/main/java/com/family/chorequest/data/LocalPrefs.kt`, `app/src/main/java/com/family/chorequest/data/Models.kt`, `app/src/main/java/com/family/chorequest/data/SheetsRepository.kt`, `app/src/main/java/com/family/chorequest/notifications/ChoreReminderScheduler.kt`, `app/src/main/java/com/family/chorequest/notifications/ParentNotificationWorker.kt`, `app/src/main/java/com/family/chorequest/updater/AppUpdateManager.kt`
   - Inbound callers: `app/src/main/java/com/family/chorequest/MainActivity.kt`
@@ -369,6 +371,9 @@ include(":app")
 - `app/src/main/java/com/family/chorequest/ui/components/ErrorDialog.kt` | outbound=2 | inbound=1
   - Outbound: `app/src/main/java/com/family/chorequest/data/AppErrorHandler.kt`, `app/src/main/java/com/family/chorequest/pixel/PixelTheme.kt`
   - Inbound callers: `app/src/main/java/com/family/chorequest/MainActivity.kt`
+- `app/src/main/java/com/family/chorequest/ui/components/MonthlyMoneyBreakdownCard.kt` | outbound=2 | inbound=2
+  - Outbound: `app/src/main/java/com/family/chorequest/data/Models.kt`, `app/src/main/java/com/family/chorequest/pixel/PixelTheme.kt`
+  - Inbound callers: `app/src/main/java/com/family/chorequest/ui/screens/ParentApprovalScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/StatusScreen.kt`
 - `app/src/main/java/com/family/chorequest/ui/components/ParentGrantGpXpDialog.kt` | outbound=2 | inbound=1
   - Outbound: `app/src/main/java/com/family/chorequest/data/Models.kt`, `app/src/main/java/com/family/chorequest/pixel/PixelTheme.kt`
   - Inbound callers: `app/src/main/java/com/family/chorequest/ui/screens/ParentApprovalScreen.kt`
@@ -396,20 +401,21 @@ include(":app")
 - `app/src/main/java/com/family/chorequest/ui/screens/MonsterTierSelectScreen.kt` | outbound=2 | inbound=1
   - Outbound: `app/src/main/java/com/family/chorequest/data/Models.kt`, `app/src/main/java/com/family/chorequest/pixel/PixelTheme.kt`
   - Inbound callers: `app/src/main/java/com/family/chorequest/MainActivity.kt`
-- `app/src/main/java/com/family/chorequest/ui/screens/ParentApprovalScreen.kt` | outbound=6 | inbound=1
-  - Outbound: `app/src/main/java/com/family/chorequest/data/AppErrorHandler.kt`, `app/src/main/java/com/family/chorequest/data/Models.kt`, `app/src/main/java/com/family/chorequest/pixel/MonsterSpriteCanvas.kt`, `app/src/main/java/com/family/chorequest/pixel/PixelTheme.kt`, `app/src/main/java/com/family/chorequest/ui/components/ParentGrantGpXpDialog.kt`, `app/src/main/java/com/family/chorequest/ui/components/RaidTicketVaultComponents.kt`
+- `app/src/main/java/com/family/chorequest/ui/screens/ParentApprovalScreen.kt` | outbound=7 | inbound=1
+  - Outbound: `app/src/main/java/com/family/chorequest/data/AppErrorHandler.kt`, `app/src/main/java/com/family/chorequest/data/Models.kt`, `app/src/main/java/com/family/chorequest/pixel/MonsterSpriteCanvas.kt`, `app/src/main/java/com/family/chorequest/pixel/PixelTheme.kt`, `app/src/main/java/com/family/chorequest/ui/components/MonthlyMoneyBreakdownCard.kt`, `app/src/main/java/com/family/chorequest/ui/components/ParentGrantGpXpDialog.kt`, `app/src/main/java/com/family/chorequest/ui/components/RaidTicketVaultComponents.kt`
   - Inbound callers: `app/src/main/java/com/family/chorequest/MainActivity.kt`
 - `app/src/main/java/com/family/chorequest/ui/screens/QuestBoardScreen.kt` | outbound=4 | inbound=1
   - Outbound: `app/src/main/java/com/family/chorequest/data/Models.kt`, `app/src/main/java/com/family/chorequest/pixel/PixelCharacterCanvas.kt`, `app/src/main/java/com/family/chorequest/pixel/PixelIconCanvas.kt`, `app/src/main/java/com/family/chorequest/pixel/PixelTheme.kt`
   - Inbound callers: `app/src/main/java/com/family/chorequest/MainActivity.kt`
-- `app/src/main/java/com/family/chorequest/ui/screens/StatusScreen.kt` | outbound=6 | inbound=1
-  - Outbound: `app/src/main/java/com/family/chorequest/data/Models.kt`, `app/src/main/java/com/family/chorequest/pixel/MonsterSpriteCanvas.kt`, `app/src/main/java/com/family/chorequest/pixel/PixelBackgroundCanvas.kt`, `app/src/main/java/com/family/chorequest/pixel/PixelCharacterCanvas.kt`, `app/src/main/java/com/family/chorequest/pixel/PixelTheme.kt`, `app/src/main/java/com/family/chorequest/ui/components/RaidTicketVaultComponents.kt`
+- `app/src/main/java/com/family/chorequest/ui/screens/StatusScreen.kt` | outbound=7 | inbound=1
+  - Outbound: `app/src/main/java/com/family/chorequest/data/Models.kt`, `app/src/main/java/com/family/chorequest/pixel/MonsterSpriteCanvas.kt`, `app/src/main/java/com/family/chorequest/pixel/PixelBackgroundCanvas.kt`, `app/src/main/java/com/family/chorequest/pixel/PixelCharacterCanvas.kt`, `app/src/main/java/com/family/chorequest/pixel/PixelTheme.kt`, `app/src/main/java/com/family/chorequest/ui/components/MonthlyMoneyBreakdownCard.kt`, `app/src/main/java/com/family/chorequest/ui/components/RaidTicketVaultComponents.kt`
   - Inbound callers: `app/src/main/java/com/family/chorequest/MainActivity.kt`
 - `app/src/main/java/com/family/chorequest/updater/AppUpdateManager.kt` | outbound=2 | inbound=1
   - Outbound: `app/src/main/java/com/family/chorequest/MainActivity.kt`, `app/src/main/java/com/family/chorequest/notifications/ChoreReminderScheduler.kt`
   - Inbound callers: `app/src/main/java/com/family/chorequest/ui/ChoreQuestViewModel.kt`
 - `app/src/test/java/com/family/chorequest/data/ParentGrantCalculationTest.kt` | outbound=0 | inbound=0
 - `app/src/test/java/com/family/chorequest/data/RaidTicketCodecTest.kt` | outbound=0 | inbound=0
+- `app/src/test/java/com/family/chorequest/data/SignedMonthlyEarningsTest.kt` | outbound=0 | inbound=0
 
 ## Section 4 -- Public/Exported API & Signature Index (Zero Method Bodies)
 
@@ -537,7 +543,7 @@ fun getSavedGoogleEmail(): String =
 fun setSavedGoogleEmail(email: String)
 ```
 
-### `app/src/main/java/com/family/chorequest/data/Models.kt` (540 lines | package: `com.family.chorequest.data`)
+### `app/src/main/java/com/family/chorequest/data/Models.kt` (603 lines | package: `com.family.chorequest.data`)
 ```text
 enum class ChoreAnimationType
 enum class PlayerRole
@@ -580,6 +586,16 @@ val xpReward: Int get() = (mins * delayBonus).coerceAtLeast(5)
 val goldReward: Int get() = (xpReward / 2).coerceAtLeast(5)
 val isSpringOnly: Boolean
 fun isInSeason(today: java.time.LocalDate
+fun formatSignedUsd(amount: Double, showPlus: Boolean
+val cents = kotlin.math.round(amount * 100.0).toLong()
+val absUsd = kotlin.math.abs(cents) / 100.0
+val formatted = String.format(java.util.Locale.US, "%.2f", absUsd)
+fun parseSignedSheetMoney(raw: String?): Double
+val trimmed = raw.trim()
+val isAccountingNeg = trimmed.startsWith("(") && trimmed.endsWith(")")
+val inner = if (isAccountingNeg) trimmed.substring(1, trimmed.length - 1) else trimmed
+val cleaned = inner
+val parsed = cleaned.toDoubleOrNull() ?: return 0.0
 data class MoneyWaterfallResult(
 val newMonthlyEarned: Double,
 val newGoalRemaining: Double,
@@ -616,6 +632,9 @@ val rebirths: Int = 0,
 val bankedNextMonth: Double = 0.0
 val monthlyRemaining: Double get() = (monthlyDue - monthlyEarned).coerceAtLeast(0.0)
 val monthlySurplus: Double get() = (monthlyEarned - monthlyDue).coerceAtLeast(0.0)
+val netMonthlyBalanceUsd: Double get() = monthlyEarned - monthlyDue
+val amountNeededBeforeGoalFundingUsd: Double get() = (monthlyDue - monthlyEarned).coerceAtLeast(0.0)
+val monthlyEarnedTowardGoalUsd: Double
 val goalSaved: Double get() = (goalTarget - goalRemaining).coerceAtLeast(0.0)
 val hasActiveGoal: Boolean get() = goalTarget > 0.0 && goalRemaining > 0.0
 val isGoalCompleted: Boolean get() = goalTarget > 0.0 && goalRemaining <= 0.0
@@ -777,7 +796,7 @@ fun parseClaimDate(raw: String): java.time.LocalDate?
 fun summarizeForPlayer(
 ```
 
-### `app/src/main/java/com/family/chorequest/data/SheetsRepository.kt` (1607 lines | package: `com.family.chorequest.data`)
+### `app/src/main/java/com/family/chorequest/data/SheetsRepository.kt` (1603 lines | package: `com.family.chorequest.data`)
 ```text
 class SheetsRepository(
 internal val spreadsheetId: String = BuildConfig.SPREADSHEET_ID
@@ -1215,6 +1234,23 @@ val flavor = LocalSnesFlavor.current
 var showDetails by remember(error.id)
 ```
 
+### `app/src/main/java/com/family/chorequest/ui/components/MonthlyMoneyBreakdownCard.kt` (345 lines | package: `com.family.chorequest.ui.components`)
+```text
+@Composable
+fun MonthlyMoneyBreakdownCard(
+val earnedColor = when
+val netBalance = player.netMonthlyBalanceUsd
+val netColor = when
+val toGoalThisMonth = player.monthlyEarnedTowardGoalUsd
+val toGoalColor = if (toGoalThisMonth > 0.0) PixelColors.XpCyan else PixelColors.TextMuted
+val spacing = if (compact) 6.dp else 8.dp
+@Composable
+fun FamilyMonthlyEarningsGoalTrackerCard(
+val ordered = players.sortedWith(compareBy<PlayerProfile>
+@Composable
+@Composable
+```
+
 ### `app/src/main/java/com/family/chorequest/ui/components/ParentGrantGpXpDialog.kt` (328 lines | package: `com.family.chorequest.ui.components`)
 ```text
 @Composable
@@ -1229,7 +1265,7 @@ val bonusXp = xpText.toIntOrNull()?.coerceAtLeast(0) ?: 0
 val canSubmit = !isSubmitting && selectedNames.isNotEmpty() && (bonusGp > 0 || bonusXp > 0)
 ```
 
-### `app/src/main/java/com/family/chorequest/ui/components/PlayerInfoDialog.kt` (138 lines | package: `com.family.chorequest.ui.components`)
+### `app/src/main/java/com/family/chorequest/ui/components/PlayerInfoDialog.kt` (136 lines | package: `com.family.chorequest.ui.components`)
 ```text
 @Composable
 fun PlayerInfoDialog(
@@ -1347,7 +1383,7 @@ val accent: Color
 fun MonsterTierSelectScreen(
 ```
 
-### `app/src/main/java/com/family/chorequest/ui/screens/ParentApprovalScreen.kt` (1013 lines | package: `com.family.chorequest.ui.screens`)
+### `app/src/main/java/com/family/chorequest/ui/screens/ParentApprovalScreen.kt` (1027 lines | package: `com.family.chorequest.ui.screens`)
 ```text
 @Composable
 fun ParentApprovalScreen(
@@ -1396,7 +1432,7 @@ val borderColor = when
 val roomStripeColor = when
 ```
 
-### `app/src/main/java/com/family/chorequest/ui/screens/StatusScreen.kt` (933 lines | package: `com.family.chorequest.ui.screens`)
+### `app/src/main/java/com/family/chorequest/ui/screens/StatusScreen.kt` (930 lines | package: `com.family.chorequest.ui.screens`)
 ```text
 @Composable
 fun StatusScreen(
@@ -1449,5 +1485,17 @@ fun toSheetRowAndParseRows_roundTripPreservesAllThirteenColumns()
 fun parseRows_skipsEmptyRowsAndDefaultsInvalidNumbers()
 fun sanitizeCellText_blocksFormulaInjectionAndPreservesSignedNumbers()
 fun raidTicketStatus_fromSheetValue_handlesAllStatesAndUnknownFallback()
+```
+
+### `app/src/test/java/com/family/chorequest/data/SignedMonthlyEarningsTest.kt` (181 lines | package: `com.family.chorequest.data`)
+```text
+class SignedMonthlyEarningsTest
+fun formatSignedUsd_formatsNegativeZeroAndPositiveCleanly()
+fun parseSignedSheetMoney_preservesNegativeFormats()
+fun negativeMonthlyEarned_withMonthlyDue_computesSignedNetAndNeededBeforeGoal()
+fun negativeMonthlyEarned_withZeroMonthlyDue_stillRequiresClearingDeficit()
+fun positiveSurplus_computesMonthlyEarnedTowardGoalWithAndWithoutBankOverflow()
+fun applyMoneyWaterfall_transitionsFromNegativeToBreakEvenDueMetGoalPaydownAndOverflow()
+fun applyMoneyWaterfall_lumpSumFromNegativeWithDueAndZeroDue()
 ```
 

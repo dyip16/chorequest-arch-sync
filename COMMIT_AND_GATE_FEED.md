@@ -1,7 +1,7 @@
 # ChoreQuest -- Commit & Governance Gate Feed
 
-- **Generated (UTC)**: 2026-12-29T04:34:29Z
-- **Parent Repo HEAD**: `329be2c350f3418260b21f377570134b4c2b5563`
+- **Generated (UTC)**: 2026-12-29T04:38:35Z
+- **Parent Repo HEAD**: `a4749940e41cdcc5198b3dd254b2f6b2f343c08f`
 
 ## Live Workspace Status (git status -sb)
 ```text
@@ -12,16 +12,32 @@
 ```text
 [PASS] docs/project-state.json encoding is UTF-8 without BOM
 [PASS] docs/project-state.json project metadata valid (ChoreQuest)
-[PASS] docs/project-state.json backlog schema valid (6 items: done=3, in_progress=0, todo=3)
+[PASS] docs/project-state.json backlog schema valid (6 items: done=4, in_progress=0, todo=2)
 [PASS] docs/MASTER_ARCHITECTURE.md exists and is UTF-8 without BOM
 [PASS] docs/MASTER_ARCHITECTURE.md has zero three-dash horizontal rule lines
 [PASS] All 3 scripts/*.ps1 files use UTF-8 with BOM and pure 7-bit ASCII
 [PASS] git ls-files clean: zero prohibited credential or keystore files tracked
 [PASS] Governance docs secret scan clean (zero raw GCP keys, OAuth secrets, or Client IDs)
-[PASS] All governance gates passed | Backlog summary: done=3 in_progress=0 todo=3
+[PASS] All governance gates passed | Backlog summary: done=4 in_progress=0 todo=2
 ```
 
 ## Rolling Last 20 Commits
+
+### a474994 (2026-12-28T23:38:31-05:00)
+**Subject**: feat(finance): support signed net monthly earnings and goal breakdown (bl-006)
+
+```text
+ .../main/java/com/family/chorequest/data/Models.kt |  63 ++++
+ .../com/family/chorequest/data/SheetsRepository.kt |   6 +-
+ .../ui/components/MonthlyMoneyBreakdownCard.kt     | 345 +++++++++++++++++++++
+ .../chorequest/ui/components/PlayerInfoDialog.kt   |  22 +-
+ .../chorequest/ui/screens/ParentApprovalScreen.kt  |  14 +
+ .../family/chorequest/ui/screens/StatusScreen.kt   |  57 ++--
+ .../chorequest/data/SignedMonthlyEarningsTest.kt   | 181 +++++++++++
+ docs/MASTER_ARCHITECTURE.md                        |   6 +-
+ docs/project-state.json                            |   4 +-
+ 9 files changed, 646 insertions(+), 52 deletions(-)
+```
 
 ### 329be2c (2026-12-28T23:34:24-05:00)
 **Subject**: feat(raid): implement Boss Raid redeemable ticket vault (bl-005)
