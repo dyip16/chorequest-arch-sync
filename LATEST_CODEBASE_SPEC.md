@@ -1,7 +1,7 @@
 # ChoreQuest -- Zero-Source Codebase Specification
 
-- **Generated (UTC)**: 2026-12-29T04:43:29Z
-- **Parent Repo HEAD**: `71cab08`
+- **Generated (UTC)**: 2026-12-29T04:47:01Z
+- **Parent Repo HEAD**: `2ab2b03`
 
 ## Section 1 -- Build, SDK & Dependency Manifests
 
@@ -68,6 +68,10 @@ android {
     }
 
     packaging {
+        jniLibs {
+            // 16 KB ELF page alignment readiness for Pixel 8/9/10 Tensor G3-G5 & Android 15-17
+            useLegacyPackaging = false
+        }
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
@@ -139,7 +143,6 @@ dependencies {
         <activity
             android:name=".MainActivity"
             android:exported="true"
-            android:screenOrientation="portrait"
             android:theme="@style/Theme.ChoreQuest">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -249,9 +252,9 @@ include(":app")
 | File Path | Lines | Flag |
 |---|---:|---|
 | `.gitignore` | 54 |  |
-| `app/build.gradle.kts` | 99 |  |
+| `app/build.gradle.kts` | 103 |  |
 | `app/proguard-rules.pro` | 16 |  |
-| `app/src/main/AndroidManifest.xml` | 78 |  |
+| `app/src/main/AndroidManifest.xml` | 77 |  |
 | `app/src/main/java/com/family/chorequest/audio/ChiptuneSfx.kt` | 137 |  |
 | `app/src/main/java/com/family/chorequest/audio/SpotifyBridgeService.kt` | 291 |  |
 | `app/src/main/java/com/family/chorequest/ChoreQuestApp.kt` | 15 |  |
@@ -263,8 +266,8 @@ include(":app")
 | `app/src/main/java/com/family/chorequest/data/SheetSecuritySanitizer.kt` | 58 |  |
 | `app/src/main/java/com/family/chorequest/data/SheetsRepository.kt` | 1649 | [MONOLITH >800L] |
 | `app/src/main/java/com/family/chorequest/data/SheetsRepositoryRaidTickets.kt` | 376 |  |
-| `app/src/main/java/com/family/chorequest/MainActivity.kt` | 747 |  |
-| `app/src/main/java/com/family/chorequest/notifications/ChoreReminderScheduler.kt` | 350 |  |
+| `app/src/main/java/com/family/chorequest/MainActivity.kt` | 787 |  |
+| `app/src/main/java/com/family/chorequest/notifications/ChoreReminderScheduler.kt` | 393 |  |
 | `app/src/main/java/com/family/chorequest/notifications/ParentNotificationWorker.kt` | 87 |  |
 | `app/src/main/java/com/family/chorequest/pixel/MonsterSpriteCanvas.kt` | 584 |  |
 | `app/src/main/java/com/family/chorequest/pixel/PixelBackgroundCanvas.kt` | 302 |  |
@@ -282,6 +285,7 @@ include(":app")
 | `app/src/main/java/com/family/chorequest/ui/components/QuestReturnedDialog.kt` | 160 |  |
 | `app/src/main/java/com/family/chorequest/ui/components/RaidTicketVaultComponents.kt` | 606 |  |
 | `app/src/main/java/com/family/chorequest/ui/components/SpotifyMiniPlayer.kt` | 227 |  |
+| `app/src/main/java/com/family/chorequest/ui/DeviceLayoutPolicy.kt` | 48 |  |
 | `app/src/main/java/com/family/chorequest/ui/screens/ActiveChoreScreen.kt` | 378 |  |
 | `app/src/main/java/com/family/chorequest/ui/screens/CharacterCustomizerScreen.kt` | 431 |  |
 | `app/src/main/java/com/family/chorequest/ui/screens/MonsterBattleScreen.kt` | 203 |  |
@@ -301,9 +305,10 @@ include(":app")
 | `app/src/test/java/com/family/chorequest/data/ParentGrantCalculationTest.kt` | 178 |  |
 | `app/src/test/java/com/family/chorequest/data/RaidTicketCodecTest.kt` | 117 |  |
 | `app/src/test/java/com/family/chorequest/data/SignedMonthlyEarningsTest.kt` | 181 |  |
+| `app/src/test/java/com/family/chorequest/ui/DeviceLayoutPolicyTest.kt` | 60 |  |
 | `apps-script/weekly_rollover.gs` | 176 |  |
 | `build.gradle.kts` | 6 |  |
-| `docs/MASTER_ARCHITECTURE.md` | 92 |  |
+| `docs/MASTER_ARCHITECTURE.md` | 97 |  |
 | `docs/project-state.json` | 79 |  |
 | `gradle.properties` | 4 |  |
 | `gradle/wrapper/gradle-wrapper.properties` | 7 |  |
@@ -339,8 +344,8 @@ include(":app")
   - Inbound callers: `app/src/main/java/com/family/chorequest/notifications/ParentNotificationWorker.kt`, `app/src/main/java/com/family/chorequest/ui/ChoreQuestViewModel.kt`
 - `app/src/main/java/com/family/chorequest/data/SheetsRepositoryRaidTickets.kt` | outbound=0 | inbound=1
   - Inbound callers: `app/src/main/java/com/family/chorequest/ui/ChoreQuestViewModelGrantsAndTickets.kt`
-- `app/src/main/java/com/family/chorequest/MainActivity.kt` | outbound=18 | inbound=2
-  - Outbound: `app/src/main/java/com/family/chorequest/audio/SpotifyBridgeService.kt`, `app/src/main/java/com/family/chorequest/data/Models.kt`, `app/src/main/java/com/family/chorequest/pixel/PixelCharacterCanvas.kt`, `app/src/main/java/com/family/chorequest/pixel/PixelIconCanvas.kt`, `app/src/main/java/com/family/chorequest/pixel/PixelTheme.kt`, `app/src/main/java/com/family/chorequest/ui/ChoreQuestViewModel.kt`, `app/src/main/java/com/family/chorequest/ui/components/BossAttackPopupDialog.kt`, `app/src/main/java/com/family/chorequest/ui/components/ErrorDialog.kt`, `app/src/main/java/com/family/chorequest/ui/components/PlayerInfoDialog.kt`, `app/src/main/java/com/family/chorequest/ui/components/QuestReturnedDialog.kt`, `app/src/main/java/com/family/chorequest/ui/components/SpotifyMiniPlayer.kt`, `app/src/main/java/com/family/chorequest/ui/screens/ActiveChoreScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/CharacterCustomizerScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/MonsterBattleScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/MonsterTierSelectScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/ParentApprovalScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/QuestBoardScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/StatusScreen.kt`
+- `app/src/main/java/com/family/chorequest/MainActivity.kt` | outbound=19 | inbound=2
+  - Outbound: `app/src/main/java/com/family/chorequest/audio/SpotifyBridgeService.kt`, `app/src/main/java/com/family/chorequest/data/Models.kt`, `app/src/main/java/com/family/chorequest/pixel/PixelCharacterCanvas.kt`, `app/src/main/java/com/family/chorequest/pixel/PixelIconCanvas.kt`, `app/src/main/java/com/family/chorequest/pixel/PixelTheme.kt`, `app/src/main/java/com/family/chorequest/ui/ChoreQuestViewModel.kt`, `app/src/main/java/com/family/chorequest/ui/components/BossAttackPopupDialog.kt`, `app/src/main/java/com/family/chorequest/ui/components/ErrorDialog.kt`, `app/src/main/java/com/family/chorequest/ui/components/PlayerInfoDialog.kt`, `app/src/main/java/com/family/chorequest/ui/components/QuestReturnedDialog.kt`, `app/src/main/java/com/family/chorequest/ui/components/SpotifyMiniPlayer.kt`, `app/src/main/java/com/family/chorequest/ui/DeviceLayoutPolicy.kt`, `app/src/main/java/com/family/chorequest/ui/screens/ActiveChoreScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/CharacterCustomizerScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/MonsterBattleScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/MonsterTierSelectScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/ParentApprovalScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/QuestBoardScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/StatusScreen.kt`
   - Inbound callers: `app/src/main/java/com/family/chorequest/notifications/ChoreReminderScheduler.kt`, `app/src/main/java/com/family/chorequest/updater/AppUpdateManager.kt`
 - `app/src/main/java/com/family/chorequest/notifications/ChoreReminderScheduler.kt` | outbound=2 | inbound=3
   - Outbound: `app/src/main/java/com/family/chorequest/data/Models.kt`, `app/src/main/java/com/family/chorequest/MainActivity.kt`
@@ -392,6 +397,8 @@ include(":app")
 - `app/src/main/java/com/family/chorequest/ui/components/SpotifyMiniPlayer.kt` | outbound=2 | inbound=2
   - Outbound: `app/src/main/java/com/family/chorequest/audio/SpotifyBridgeService.kt`, `app/src/main/java/com/family/chorequest/pixel/PixelTheme.kt`
   - Inbound callers: `app/src/main/java/com/family/chorequest/MainActivity.kt`, `app/src/main/java/com/family/chorequest/ui/screens/ActiveChoreScreen.kt`
+- `app/src/main/java/com/family/chorequest/ui/DeviceLayoutPolicy.kt` | outbound=0 | inbound=1
+  - Inbound callers: `app/src/main/java/com/family/chorequest/MainActivity.kt`
 - `app/src/main/java/com/family/chorequest/ui/screens/ActiveChoreScreen.kt` | outbound=4 | inbound=1
   - Outbound: `app/src/main/java/com/family/chorequest/data/Models.kt`, `app/src/main/java/com/family/chorequest/pixel/PixelCharacterCanvas.kt`, `app/src/main/java/com/family/chorequest/pixel/PixelTheme.kt`, `app/src/main/java/com/family/chorequest/ui/components/SpotifyMiniPlayer.kt`
   - Inbound callers: `app/src/main/java/com/family/chorequest/MainActivity.kt`
@@ -420,6 +427,7 @@ include(":app")
 - `app/src/test/java/com/family/chorequest/data/ParentGrantCalculationTest.kt` | outbound=0 | inbound=0
 - `app/src/test/java/com/family/chorequest/data/RaidTicketCodecTest.kt` | outbound=0 | inbound=0
 - `app/src/test/java/com/family/chorequest/data/SignedMonthlyEarningsTest.kt` | outbound=0 | inbound=0
+- `app/src/test/java/com/family/chorequest/ui/DeviceLayoutPolicyTest.kt` | outbound=0 | inbound=0
 
 ## Section 4 -- Public/Exported API & Signature Index (Zero Method Bodies)
 
@@ -899,11 +907,12 @@ val mergedNotes = listOf(liveTicket.notes.trim(), notes.trim())
 val updated = liveTicket.copy(
 ```
 
-### `app/src/main/java/com/family/chorequest/MainActivity.kt` (747 lines | package: `com.family.chorequest`)
+### `app/src/main/java/com/family/chorequest/MainActivity.kt` (787 lines | package: `com.family.chorequest`)
 ```text
 class MainActivity : ComponentActivity()
 override fun onCreate(savedInstanceState: Bundle?)
 override fun onResume()
+override fun onConfigurationChanged(newConfig: Configuration)
 @Composable
 fun ChoreQuestRoot(vm: ChoreQuestViewModel
 val state by vm.uiState.collectAsState()
@@ -921,7 +930,7 @@ var inspectedPlayer by remember
 @Composable
 ```
 
-### `app/src/main/java/com/family/chorequest/notifications/ChoreReminderScheduler.kt` (350 lines | package: `com.family.chorequest.notifications`)
+### `app/src/main/java/com/family/chorequest/notifications/ChoreReminderScheduler.kt` (393 lines | package: `com.family.chorequest.notifications`)
 ```text
 object ChoreReminderScheduler
 const val CHANNEL_ID = "[REDACTED_LITERAL]"
@@ -929,6 +938,8 @@ const val EXTRA_TITLE = "[REDACTED_LITERAL]"
 const val EXTRA_DESC = "[REDACTED_LITERAL]"
 const val EXTRA_CRITERIA = "[REDACTED_LITERAL]"
 const val EXTRA_REQUEST_CODE = "[REDACTED_LITERAL]"
+fun hasNotificationPermission(context: Context): Boolean
+internal fun postNotificationSafely(context: Context, id: Int, notification: Notification)
 fun createNotificationChannel(context: Context)
 fun syncReminders(context: Context, quests: List<Quest>)
 fun notifyBossRaidAvailable(context: Context, bossName: String, currentHp: Int, maxHp: Int, reward: String)
@@ -1333,6 +1344,16 @@ var eqTick by remember
 val textColor = if (accent == SpotifyGreen) PixelColors.BorderShadow else PixelColors.TextCream
 ```
 
+### `app/src/main/java/com/family/chorequest/ui/DeviceLayoutPolicy.kt` (48 lines | package: `com.family.chorequest.ui`)
+```text
+object DeviceLayoutPolicy
+const val COMPACT_PHONE_MAX_SW_DP: Int = 600
+const val MAX_RPG_CONTENT_WIDTH_DP: Int = 620
+fun shouldLockPortraitForCompactPhone(
+fun isExpandedViewport(smallestScreenWidthDp: Int): Boolean =
+fun effectiveContentWidthDp(availableWidthDp: Int): Int =
+```
+
 ### `app/src/main/java/com/family/chorequest/ui/screens/ActiveChoreScreen.kt` (378 lines | package: `com.family.chorequest.ui.screens`)
 ```text
 @Composable
@@ -1522,5 +1543,16 @@ fun negativeMonthlyEarned_withZeroMonthlyDue_stillRequiresClearingDeficit()
 fun positiveSurplus_computesMonthlyEarnedTowardGoalWithAndWithoutBankOverflow()
 fun applyMoneyWaterfall_transitionsFromNegativeToBreakEvenDueMetGoalPaydownAndOverflow()
 fun applyMoneyWaterfall_lumpSumFromNegativeWithDueAndZeroDue()
+```
+
+### `app/src/test/java/com/family/chorequest/ui/DeviceLayoutPolicyTest.kt` (60 lines | package: `com.family.chorequest.ui`)
+```text
+class DeviceLayoutPolicyTest
+fun compactSlabPhonesLockToPortrait()
+fun foldableUnfoldedAndTabletsAllowFreeRotation()
+fun multiWindowModeNeverLocksOrientationOnCompactPhones()
+fun undefinedOrNonPositiveScreenWidthDoesNotForceLock()
+fun expandedViewportMatchesSw600Breakpoint()
+fun effectiveContentWidthCapsAtMaxRpgWidth620Dp()
 ```
 

@@ -33,8 +33,8 @@ Core functional capabilities:
   - `io.coil-kt:coil-compose:2.7.0` for authenticated proof-photo rendering
   - `androidx.work:work-runtime-ktx:2.9.1` for periodic background Parent notifications
 - **Repository Directory Map & Source Baseline**:
-  - `app/src/main/java/com/family/chorequest/` (38 `.kt` source files across `audio/`, `data/`, `notifications/`, `pixel/`, `ui/`, `ui/components/`, `ui/screens/`, `updater/`, including modular companions `data/SheetSecuritySanitizer.kt`, `data/SheetsRepositoryRaidTickets.kt`, `ui/ChoreQuestViewModelGrantsAndTickets.kt`, `ui/components/ParentGrantGpXpDialog.kt`, `ui/components/RaidTicketVaultComponents.kt`, and `ui/components/MonthlyMoneyBreakdownCard.kt`)
-  - `app/src/test/java/com/family/chorequest/` (4 JUnit 4.13.2 unit-test files: `data/ChoreQuestDomainAndSecurityTest.kt` [8 tests], `data/ParentGrantCalculationTest.kt` [7 tests], `data/RaidTicketCodecTest.kt` [6 tests], and `data/SignedMonthlyEarningsTest.kt` [7 tests]; 28 total test cases)
+  - `app/src/main/java/com/family/chorequest/` (39 `.kt` source files across `audio/`, `data/`, `notifications/`, `pixel/`, `ui/`, `ui/components/`, `ui/screens/`, `updater/`, including modular companions `data/SheetSecuritySanitizer.kt`, `data/SheetsRepositoryRaidTickets.kt`, `ui/DeviceLayoutPolicy.kt`, `ui/ChoreQuestViewModelGrantsAndTickets.kt`, `ui/components/ParentGrantGpXpDialog.kt`, `ui/components/RaidTicketVaultComponents.kt`, and `ui/components/MonthlyMoneyBreakdownCard.kt`)
+  - `app/src/test/java/com/family/chorequest/` (5 JUnit 4.13.2 unit-test files: `data/ChoreQuestDomainAndSecurityTest.kt` [8 tests], `data/ParentGrantCalculationTest.kt` [7 tests], `data/RaidTicketCodecTest.kt` [6 tests], `data/SignedMonthlyEarningsTest.kt` [7 tests], and `ui/DeviceLayoutPolicyTest.kt` [6 tests]; 34 total test cases)
   - `app/src/main/res/` (7 Android XML resource files)
   - `apps-script/weekly_rollover.gs` (157 lines, Google Apps Script helper)
   - `docs/` (`MASTER_ARCHITECTURE.md`, `project-state.json`)
@@ -53,10 +53,15 @@ Core functional capabilities:
 
 ## 3. Hardware & OS Compatibility Locks
 
-- **Target OS**: **Android 17 compatibility** (`API 37` target readiness when SDK 37 is adopted; current baseline `compileSdk = 35` / `targetSdk = 35` with backward-compatible `minSdk = 26` covering all active family devices).
+- **Target OS & Installed Local SDK Baseline**: **Android 17 compatibility** (`API 37` target readiness when SDK 36/37 are installed locally). Local SDK inspection under `%LOCALAPPDATA%\Android\Sdk\platforms` found `android-35` only, so `compileSdk = 35` / `targetSdk = 35` / `minSdk = 26` is preserved for offline Gradle compatibility until `android-36` is installed locally.
 - **Target Hardware Matrix**: Google **Pixel 6, 6a, 6 Pro, 7, 7a, 7 Pro, 8, 8a, 8 Pro, 9, 9a, 9 Pro / XL / Fold, and Pixel 10 series** (`arm64-v8a`, Tensor G1 through Tensor G5).
-- **Display & UI Invariants**:
-  - Edge-to-edge `WindowInsets` (`safeDrawingPadding()`), adaptive display density / camera cutout handling, and foldable/large-screen layout resilience without clipping SNES window frames or bottom bars.
+- **16 KB ELF Page Alignment Readiness**: `app/build.gradle.kts` sets `packaging { jniLibs { useLegacyPackaging = false } }` for Pixel 8/9/10 Tensor G3-G5 & Android 15-17 16 KB page-size compliance.
+- **Display, Edge-to-Edge & Foldable/Multi-Window Invariants**:
+  - `AndroidManifest.xml` removes rigid `android:screenOrientation="portrait"` from `.MainActivity`.
+  - `ui/DeviceLayoutPolicy.kt` locks portrait orientation at runtime ONLY on compact slab phones (`smallestScreenWidthDp < 600` outside multi-window), allowing free rotation and unfolding on Pixel 9/10 Pro Fold (`>= 600dp`), tablets, and Android 17 multi-window sessions.
+  - `MainActivity.kt` calls `enableEdgeToEdge` with dark transparent system bar styles and centers the interactive SNES RPG viewport inside `Modifier.widthIn(max = 620.dp).fillMaxSize()` with `safeDrawingPadding()` so window frames, camera cutouts, and bottom bars never clip or over-stretch.
+- **Notifications & Alarms (Android 13-17)**:
+  - `notifications/ChoreReminderScheduler.kt` enforces `PendingIntent.FLAG_IMMUTABLE` on all PendingIntents, checks API 33+ `POST_NOTIFICATIONS` permission before posting notifications (including in `ChoreReminderReceiver`), and wraps `AlarmManager.setRepeating` with `SecurityException`-safe `setInexactRepeating` fallback for Android 14-17.
 
 ## 4. Security, Credential & Dual-Repo Isolation Invariants
 

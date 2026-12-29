@@ -1,7 +1,7 @@
 # ChoreQuest -- Commit & Governance Gate Feed
 
-- **Generated (UTC)**: 2026-12-29T04:43:29Z
-- **Parent Repo HEAD**: `71cab08cf1bdd8cb88b0be4bf8cbdf73c8bf863c`
+- **Generated (UTC)**: 2026-12-29T04:47:01Z
+- **Parent Repo HEAD**: `2ab2b03081a8e961ebf0d7b5483d3c2cf60bd85f`
 
 ## Live Workspace Status (git status -sb)
 ```text
@@ -12,16 +12,31 @@
 ```text
 [PASS] docs/project-state.json encoding is UTF-8 without BOM
 [PASS] docs/project-state.json project metadata valid (ChoreQuest)
-[PASS] docs/project-state.json backlog schema valid (6 items: done=5, in_progress=0, todo=1)
+[PASS] docs/project-state.json backlog schema valid (6 items: done=6, in_progress=0, todo=0)
 [PASS] docs/MASTER_ARCHITECTURE.md exists and is UTF-8 without BOM
 [PASS] docs/MASTER_ARCHITECTURE.md has zero three-dash horizontal rule lines
 [PASS] All 3 scripts/*.ps1 files use UTF-8 with BOM and pure 7-bit ASCII
 [PASS] git ls-files clean: zero prohibited credential or keystore files tracked
 [PASS] Governance docs secret scan clean (zero raw GCP keys, OAuth secrets, or Client IDs)
-[PASS] All governance gates passed | Backlog summary: done=5 in_progress=0 todo=1
+[PASS] All governance gates passed | Backlog summary: done=6 in_progress=0 todo=0
 ```
 
 ## Rolling Last 20 Commits
+
+### 2ab2b03 (2026-12-28T23:46:56-05:00)
+**Subject**: feat(android17): bl-003 Pixel 6-10 edge-to-edge, foldable adaptive layout, 16KB page alignment & alarm guards
+
+```text
+ app/build.gradle.kts                               |   4 +
+ app/src/main/AndroidManifest.xml                   |   1 -
+ .../java/com/family/chorequest/MainActivity.kt     |  42 ++++++++-
+ .../notifications/ChoreReminderScheduler.kt        | 105 +++++++++++++++------
+ .../com/family/chorequest/ui/DeviceLayoutPolicy.kt |  48 ++++++++++
+ .../family/chorequest/ui/DeviceLayoutPolicyTest.kt |  60 ++++++++++++
+ docs/MASTER_ARCHITECTURE.md                        |  15 ++-
+ docs/project-state.json                            |   4 +-
+ 8 files changed, 239 insertions(+), 40 deletions(-)
+```
 
 ### 71cab08 (2026-12-28T23:43:24-05:00)
 **Subject**: feat(security,test): bl-002 add SheetSecuritySanitizer and JUnit domain/security verification
