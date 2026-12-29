@@ -33,8 +33,8 @@ Core functional capabilities:
   - `io.coil-kt:coil-compose:2.7.0` for authenticated proof-photo rendering
   - `androidx.work:work-runtime-ktx:2.9.1` for periodic background Parent notifications
 - **Repository Directory Map & Source Baseline**:
-  - `app/src/main/java/com/family/chorequest/` (37 `.kt` source files across `audio/`, `data/`, `notifications/`, `pixel/`, `ui/`, `ui/components/`, `ui/screens/`, `updater/`, including modular companions `data/SheetsRepositoryRaidTickets.kt`, `ui/ChoreQuestViewModelGrantsAndTickets.kt`, `ui/components/ParentGrantGpXpDialog.kt`, `ui/components/RaidTicketVaultComponents.kt`, and `ui/components/MonthlyMoneyBreakdownCard.kt`)
-  - `app/src/test/java/com/family/chorequest/` (3 JUnit 4.13.2 unit-test files: `data/ParentGrantCalculationTest.kt` [7 tests], `data/RaidTicketCodecTest.kt` [6 tests], and `data/SignedMonthlyEarningsTest.kt` [7 tests]; 20 total test cases)
+  - `app/src/main/java/com/family/chorequest/` (38 `.kt` source files across `audio/`, `data/`, `notifications/`, `pixel/`, `ui/`, `ui/components/`, `ui/screens/`, `updater/`, including modular companions `data/SheetSecuritySanitizer.kt`, `data/SheetsRepositoryRaidTickets.kt`, `ui/ChoreQuestViewModelGrantsAndTickets.kt`, `ui/components/ParentGrantGpXpDialog.kt`, `ui/components/RaidTicketVaultComponents.kt`, and `ui/components/MonthlyMoneyBreakdownCard.kt`)
+  - `app/src/test/java/com/family/chorequest/` (4 JUnit 4.13.2 unit-test files: `data/ChoreQuestDomainAndSecurityTest.kt` [8 tests], `data/ParentGrantCalculationTest.kt` [7 tests], `data/RaidTicketCodecTest.kt` [6 tests], and `data/SignedMonthlyEarningsTest.kt` [7 tests]; 28 total test cases)
   - `app/src/main/res/` (7 Android XML resource files)
   - `apps-script/weekly_rollover.gs` (157 lines, Google Apps Script helper)
   - `docs/` (`MASTER_ARCHITECTURE.md`, `project-state.json`)
@@ -62,6 +62,8 @@ Core functional capabilities:
 
 - **Zero Secrets or Family PII in Tracked Repo or Public Mirror**:
   - Never commit or export OAuth client secrets (`GOCSPX-*`), GCP API keys (`AIza*`), OAuth Client IDs (`*.apps.googleusercontent.com`), Google Spreadsheet/Drive IDs, keystore files (`*.jks`, `*.keystore`, `*.p12`, `*.pem`), `google-services.json`, `.env*`, or family names/emails into Git or the `chorequest-arch-sync` public mirror.
+- **Google Sheets Formula-Injection & Drive API Sanitization**:
+  - `data/SheetSecuritySanitizer.kt` neutralizes spreadsheet formula/DDE payloads (`=`, `+`, `-`, `@`, `\t`, `\r` prefixed with `'`, while preserving pure signed numbers like `-12.50` and multi-line `\n` notes) across all `USER_ENTERED` user-text writes in `SheetsRepository.kt` and `SheetsRepositoryRaidTickets.kt`, escapes backslashes/single quotes in Drive v3 `q=` search literals, and enforces strict Drive resource ID allowlist validation (`^[A-Za-z0-9_-]{15,120}$`) before Drive file/folder REST calls.
 - **Externalized Local Configuration**:
   - Environment-specific identifiers (`CHOREQUEST_SPREADSHEET_ID` in gitignored `local.properties`, local signing keystores, and `PRIVATE_CONFIG.local.md`) remain strictly untracked on disk so core source code stays cleanly separable from personal family data.
   - `scripts/sync-gemini-spec.ps1` enforces multi-pattern PII/secret redaction and a final pre-push secret scan before pushing to `chorequest-arch-sync`.

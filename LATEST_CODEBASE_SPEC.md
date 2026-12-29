@@ -1,7 +1,7 @@
 # ChoreQuest -- Zero-Source Codebase Specification
 
-- **Generated (UTC)**: 2026-12-29T04:38:35Z
-- **Parent Repo HEAD**: `a474994`
+- **Generated (UTC)**: 2026-12-29T04:43:29Z
+- **Parent Repo HEAD**: `71cab08`
 
 ## Section 1 -- Build, SDK & Dependency Manifests
 
@@ -260,8 +260,9 @@ include(":app")
 | `app/src/main/java/com/family/chorequest/data/GoogleAuthManager.kt` | 115 |  |
 | `app/src/main/java/com/family/chorequest/data/LocalPrefs.kt` | 98 |  |
 | `app/src/main/java/com/family/chorequest/data/Models.kt` | 603 |  |
-| `app/src/main/java/com/family/chorequest/data/SheetsRepository.kt` | 1603 | [MONOLITH >800L] |
-| `app/src/main/java/com/family/chorequest/data/SheetsRepositoryRaidTickets.kt` | 385 |  |
+| `app/src/main/java/com/family/chorequest/data/SheetSecuritySanitizer.kt` | 58 |  |
+| `app/src/main/java/com/family/chorequest/data/SheetsRepository.kt` | 1649 | [MONOLITH >800L] |
+| `app/src/main/java/com/family/chorequest/data/SheetsRepositoryRaidTickets.kt` | 376 |  |
 | `app/src/main/java/com/family/chorequest/MainActivity.kt` | 747 |  |
 | `app/src/main/java/com/family/chorequest/notifications/ChoreReminderScheduler.kt` | 350 |  |
 | `app/src/main/java/com/family/chorequest/notifications/ParentNotificationWorker.kt` | 87 |  |
@@ -296,12 +297,13 @@ include(":app")
 | `app/src/main/res/values/strings.xml` | 3 |  |
 | `app/src/main/res/values/themes.xml` | 7 |  |
 | `app/src/main/res/xml/file_paths.xml` | 5 |  |
+| `app/src/test/java/com/family/chorequest/data/ChoreQuestDomainAndSecurityTest.kt` | 298 |  |
 | `app/src/test/java/com/family/chorequest/data/ParentGrantCalculationTest.kt` | 178 |  |
 | `app/src/test/java/com/family/chorequest/data/RaidTicketCodecTest.kt` | 117 |  |
 | `app/src/test/java/com/family/chorequest/data/SignedMonthlyEarningsTest.kt` | 181 |  |
 | `apps-script/weekly_rollover.gs` | 176 |  |
 | `build.gradle.kts` | 6 |  |
-| `docs/MASTER_ARCHITECTURE.md` | 90 |  |
+| `docs/MASTER_ARCHITECTURE.md` | 92 |  |
 | `docs/project-state.json` | 79 |  |
 | `gradle.properties` | 4 |  |
 | `gradle/wrapper/gradle-wrapper.properties` | 7 |  |
@@ -332,6 +334,7 @@ include(":app")
   - Inbound callers: `app/src/main/java/com/family/chorequest/notifications/ParentNotificationWorker.kt`, `app/src/main/java/com/family/chorequest/ui/ChoreQuestViewModel.kt`
 - `app/src/main/java/com/family/chorequest/data/Models.kt` | outbound=0 | inbound=20
   - Inbound callers: `app/src/main/java/com/family/chorequest/MainActivity.kt`, `app/src/main/java/com/family/chorequest/notifications/ChoreReminderScheduler.kt`, `app/src/main/java/com/family/chorequest/notifications/ParentNotificationWorker.kt`, `app/src/main/java/com/family/chorequest/pixel/PixelCharacterCanvas.kt`, `app/src/main/java/com/family/chorequest/pixel/PixelIconCanvas.kt`, `app/src/main/java/com/family/chorequest/ui/ChoreQuestViewModel.kt`, `app/src/main/java/com/family/chorequest/ui/ChoreQuestViewModelGrantsAndTickets.kt`, `app/src/main/java/com/family/chorequest/ui/components/BossAttackPopupDialog.kt`, `app/src/main/java/com/family/chorequest/ui/components/MonthlyMoneyBreakdownCard.kt`, `app/src/main/java/com/family/chorequest/ui/components/ParentGrantGpXpDialog.kt`, `app/src/main/java/com/family/chorequest/ui/components/PlayerInfoDialog.kt`, `app/src/main/java/com/family/chorequest/ui/components/QuestReturnedDialog.kt`, `app/src/main/java/com/family/chorequest/ui/components/RaidTicketVaultComponents.kt`, `app/src/main/java/com/family/chorequest/ui/screens/ActiveChoreScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/CharacterCustomizerScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/MonsterBattleScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/MonsterTierSelectScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/ParentApprovalScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/QuestBoardScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/StatusScreen.kt`
+- `app/src/main/java/com/family/chorequest/data/SheetSecuritySanitizer.kt` | outbound=0 | inbound=0
 - `app/src/main/java/com/family/chorequest/data/SheetsRepository.kt` | outbound=0 | inbound=2
   - Inbound callers: `app/src/main/java/com/family/chorequest/notifications/ParentNotificationWorker.kt`, `app/src/main/java/com/family/chorequest/ui/ChoreQuestViewModel.kt`
 - `app/src/main/java/com/family/chorequest/data/SheetsRepositoryRaidTickets.kt` | outbound=0 | inbound=1
@@ -413,6 +416,7 @@ include(":app")
 - `app/src/main/java/com/family/chorequest/updater/AppUpdateManager.kt` | outbound=2 | inbound=1
   - Outbound: `app/src/main/java/com/family/chorequest/MainActivity.kt`, `app/src/main/java/com/family/chorequest/notifications/ChoreReminderScheduler.kt`
   - Inbound callers: `app/src/main/java/com/family/chorequest/ui/ChoreQuestViewModel.kt`
+- `app/src/test/java/com/family/chorequest/data/ChoreQuestDomainAndSecurityTest.kt` | outbound=0 | inbound=0
 - `app/src/test/java/com/family/chorequest/data/ParentGrantCalculationTest.kt` | outbound=0 | inbound=0
 - `app/src/test/java/com/family/chorequest/data/RaidTicketCodecTest.kt` | outbound=0 | inbound=0
 - `app/src/test/java/com/family/chorequest/data/SignedMonthlyEarningsTest.kt` | outbound=0 | inbound=0
@@ -796,7 +800,15 @@ fun parseClaimDate(raw: String): java.time.LocalDate?
 fun summarizeForPlayer(
 ```
 
-### `app/src/main/java/com/family/chorequest/data/SheetsRepository.kt` (1603 lines | package: `com.family.chorequest.data`)
+### `app/src/main/java/com/family/chorequest/data/SheetSecuritySanitizer.kt` (58 lines | package: `com.family.chorequest.data`)
+```text
+object SheetSecuritySanitizer
+fun sanitizeUserCellText(raw: String, maxLen: Int
+fun escapeDriveQueryLiteral(raw: String): String =
+fun isValidDriveResourceId(raw: String): Boolean =
+```
+
+### `app/src/main/java/com/family/chorequest/data/SheetsRepository.kt` (1649 lines | package: `com.family.chorequest.data`)
 ```text
 class SheetsRepository(
 internal val spreadsheetId: String = BuildConfig.SPREADSHEET_ID
@@ -838,7 +850,7 @@ internal fun batchWrite(accessToken: String, updates: List<Pair<String, List<Lis
 internal fun executeRequest(req: Request): String
 ```
 
-### `app/src/main/java/com/family/chorequest/data/SheetsRepositoryRaidTickets.kt` (385 lines | package: `com.family.chorequest.data`)
+### `app/src/main/java/com/family/chorequest/data/SheetsRepositoryRaidTickets.kt` (376 lines | package: `com.family.chorequest.data`)
 ```text
 object RaidTicketCodec
 const val SHEET_NAME = "[REDACTED_LITERAL]"
@@ -1462,6 +1474,19 @@ fun openInstallPermissionSettings(context: Context)
 fun launchApkInstaller(context: Context, apkFile: File)
 class PackageReplacedReceiver : BroadcastReceiver()
 override fun onReceive(context: Context, intent: Intent?)
+```
+
+### `app/src/test/java/com/family/chorequest/data/ChoreQuestDomainAndSecurityTest.kt` (298 lines | package: `com.family.chorequest.data`)
+```text
+class ChoreQuestDomainAndSecurityTest
+fun sanitizeUserCellText_blocksSpreadsheetFormulaAndDdePayloads()
+fun sanitizeUserCellText_preservesSignedNumbersMultiLineNotesAndStripsControlChars()
+fun escapeDriveQueryLiteral_escapesBackslashesAndSingleQuotes()
+fun isValidDriveResourceId_enforcesStrictAllowlist()
+fun applyMoneyWaterfall_routesMonthlyDueThenGoalThenBankedSurplus()
+fun applyMoneyWaterfall_ignoresNonPositiveAdditions()
+fun computeRebirthCarryoverXp_carriesExcessAboveThresholdAndFloorsAtZero()
+fun weeklyEarningsCalculator_separatesThisWeekLastWeekPendingAndExcludesMetaRows()
 ```
 
 ### `app/src/test/java/com/family/chorequest/data/ParentGrantCalculationTest.kt` (178 lines | package: `com.family.chorequest.data`)

@@ -1,7 +1,7 @@
 # ChoreQuest -- Commit & Governance Gate Feed
 
-- **Generated (UTC)**: 2026-12-29T04:38:35Z
-- **Parent Repo HEAD**: `a4749940e41cdcc5198b3dd254b2f6b2f343c08f`
+- **Generated (UTC)**: 2026-12-29T04:43:29Z
+- **Parent Repo HEAD**: `71cab08cf1bdd8cb88b0be4bf8cbdf73c8bf863c`
 
 ## Live Workspace Status (git status -sb)
 ```text
@@ -12,16 +12,29 @@
 ```text
 [PASS] docs/project-state.json encoding is UTF-8 without BOM
 [PASS] docs/project-state.json project metadata valid (ChoreQuest)
-[PASS] docs/project-state.json backlog schema valid (6 items: done=4, in_progress=0, todo=2)
+[PASS] docs/project-state.json backlog schema valid (6 items: done=5, in_progress=0, todo=1)
 [PASS] docs/MASTER_ARCHITECTURE.md exists and is UTF-8 without BOM
 [PASS] docs/MASTER_ARCHITECTURE.md has zero three-dash horizontal rule lines
 [PASS] All 3 scripts/*.ps1 files use UTF-8 with BOM and pure 7-bit ASCII
 [PASS] git ls-files clean: zero prohibited credential or keystore files tracked
 [PASS] Governance docs secret scan clean (zero raw GCP keys, OAuth secrets, or Client IDs)
-[PASS] All governance gates passed | Backlog summary: done=4 in_progress=0 todo=2
+[PASS] All governance gates passed | Backlog summary: done=5 in_progress=0 todo=1
 ```
 
 ## Rolling Last 20 Commits
+
+### 71cab08 (2026-12-28T23:43:24-05:00)
+**Subject**: feat(security,test): bl-002 add SheetSecuritySanitizer and JUnit domain/security verification
+
+```text
+ .../chorequest/data/SheetSecuritySanitizer.kt      |  58 ++++
+ .../com/family/chorequest/data/SheetsRepository.kt | 138 ++++++----
+ .../chorequest/data/SheetsRepositoryRaidTickets.kt |  13 +-
+ .../data/ChoreQuestDomainAndSecurityTest.kt        | 298 +++++++++++++++++++++
+ docs/MASTER_ARCHITECTURE.md                        |   6 +-
+ docs/project-state.json                            |   6 +-
+ 6 files changed, 457 insertions(+), 62 deletions(-)
+```
 
 ### a474994 (2026-12-28T23:38:31-05:00)
 **Subject**: feat(finance): support signed net monthly earnings and goal breakdown (bl-006)
