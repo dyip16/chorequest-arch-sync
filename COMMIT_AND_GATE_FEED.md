@@ -1,7 +1,7 @@
 # ChoreQuest -- Commit & Governance Gate Feed
 
-- **Generated (UTC)**: 2026-12-28T15:39:45Z
-- **Parent Repo HEAD**: `0ec040ec657f8b09614bd0b69c8aadff82a869de`
+- **Generated (UTC)**: 2026-12-29T04:22:45Z
+- **Parent Repo HEAD**: `5f0e5943058ec9bf9df8f8ecbc8d31ea31c4d67f`
 
 ## Live Workspace Status (git status -sb)
 ```text
@@ -12,15 +12,27 @@
 ```text
 [PASS] docs/project-state.json encoding is UTF-8 without BOM
 [PASS] docs/project-state.json project metadata valid (ChoreQuest)
-[PASS] docs/project-state.json backlog schema valid (1 items: done=1, in_progress=0, todo=0)
+[PASS] docs/project-state.json backlog schema valid (6 items: done=1, in_progress=0, todo=5)
 [PASS] docs/MASTER_ARCHITECTURE.md exists and is UTF-8 without BOM
+[PASS] docs/MASTER_ARCHITECTURE.md has zero three-dash horizontal rule lines
 [PASS] All 3 scripts/*.ps1 files use UTF-8 with BOM and pure 7-bit ASCII
 [PASS] git ls-files clean: zero prohibited credential or keystore files tracked
 [PASS] Governance docs secret scan clean (zero raw GCP keys, OAuth secrets, or Client IDs)
-[PASS] All governance gates passed | Backlog summary: done=1 in_progress=0 todo=0
+[PASS] All governance gates passed | Backlog summary: done=1 in_progress=0 todo=5
 ```
 
 ## Rolling Last 20 Commits
+
+### 5f0e594 (2026-12-28T23:22:39-05:00)
+**Subject**: chore(backlog): seed bl-002..bl-006 future backlog specs in project-state.json
+
+```text
+ UPGRADE_BACKLOG.md               |  7 +++++-
+ docs/MASTER_ARCHITECTURE.md      | 14 ++---------
+ docs/project-state.json          | 50 ++++++++++++++++++++++++++++++++++++++++
+ scripts/verify-project-state.ps1 | 10 +++++++-
+ 4 files changed, 67 insertions(+), 14 deletions(-)
+```
 
 ### 0ec040e (2026-12-28T10:39:40-05:00)
 **Subject**: fix(governance): keep PS 5.1 Continue around git fetch/pull in mirror sync

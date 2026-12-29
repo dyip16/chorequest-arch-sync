@@ -4,8 +4,6 @@
 > **Public Architecture Mirror**: Zero-source telemetry snapshot published via `scripts/sync-gemini-spec.ps1` to `https://github.com/dyip16/chorequest-arch-sync.git`
 > **Last Updated**: 2026-12-28 (`v0.14` / `versionCode = 14`)
 
----
-
 ## 1. System Overview & Core Product Scope
 
 ChoreQuest is a native Android 1990s SNES / *Earthbound*-inspired family chore RPG application backed by a **Parent-owned Google Drive Spreadsheet** (`Google Sheets API v4` + `Google Drive API v3`) shared across Parent, Spouse, and Children Google accounts.
@@ -16,8 +14,6 @@ Core functional capabilities:
 - **RPG Progression & Battles**: Post-approval monster encounters across 5 tiers, weekly cooperative Boss Raids, 64x64 pixel-art avatar customization, Level 10 Rebirth with XP carryover, and GP reward redemptions.
 - **Unified Financial Waterfall**: Earnings flow deterministically through Monthly Allotment -> Active Long-Term Goal -> `BankedNextMonth` surplus, with automatic 1st-of-month rollover, per-player Goal Request approval, and kid surplus allocation choices.
 - **Parent Notifications & OTA Updates**: Shared `Notifications` tab (`ACTIVE` -> `ARCHIVED` with 90-day auto-prune), ~15-minute `WorkManager` background polling (`ParentNotificationWorker`), and in-app Google Drive OTA APK updates (`AppUpdateManager` + `PackageReplacedReceiver`).
-
----
 
 ## 2. Discovered Tech Stack & Repository Baseline
 
@@ -54,16 +50,12 @@ Core functional capabilities:
   - Unit tests / lint: No JVM unit test suite (`app/src/test/`) is configured yet (`./gradlew testDebugUnitTest` / `lintDebug` can be added in a future backlog ticket).
   - Manual APK build (run ONLY when explicitly requested, never during bootstrap/seeding): `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build_apk.ps1`
 
----
-
 ## 3. Hardware & OS Compatibility Locks
 
 - **Target OS**: **Android 17 compatibility** (`API 37` target readiness when SDK 37 is adopted; current baseline `compileSdk = 35` / `targetSdk = 35` with backward-compatible `minSdk = 26` covering all active family devices).
 - **Target Hardware Matrix**: Google **Pixel 6, 6a, 6 Pro, 7, 7a, 7 Pro, 8, 8a, 8 Pro, 9, 9a, 9 Pro / XL / Fold, and Pixel 10 series** (`arm64-v8a`, Tensor G1 through Tensor G5).
 - **Display & UI Invariants**:
   - Edge-to-edge `WindowInsets` (`safeDrawingPadding()`), adaptive display density / camera cutout handling, and foldable/large-screen layout resilience without clipping SNES window frames or bottom bars.
-
----
 
 ## 4. Security, Credential & Dual-Repo Isolation Invariants
 
@@ -72,11 +64,9 @@ Core functional capabilities:
 - **Externalized Local Configuration**:
   - Environment-specific identifiers (`CHOREQUEST_SPREADSHEET_ID` in gitignored `local.properties`, local signing keystores, and `PRIVATE_CONFIG.local.md`) remain strictly untracked on disk so core source code stays cleanly separable from personal family data.
   - `scripts/sync-gemini-spec.ps1` enforces multi-pattern PII/secret redaction and a final pre-push secret scan before pushing to `chorequest-arch-sync`.
-- **Workspace Isolation**:
-  - `E:\Antigravity Projects\chorequest-public` is a separate public-hardened sibling project monitored by an independent Gemini Architect instance (`chorequest-public-arch-sync`).
+- **Workspace Isolation & Unified Governance**:
+  - A single unified Gemini Macro System Architect governs both `E:\Antigravity Projects\chorequest` (`chorequest-arch-sync`, `com.family.chorequest`, broad `drive` scope for pre-existing family Drive assets/OTA) and the downstream git worktree `E:\Antigravity Projects\chorequest-public` (`chorequest-public-arch-sync`, `com.chorequest.publicapp`, narrow `drive.file` scope), merging shared core features one-way from `main` to `feat/public-multi-family`.
   - Tickets executed in `E:\Antigravity Projects\chorequest` must NEVER read, modify, or cross-contaminate `E:\Antigravity Projects\chorequest-public` unless explicitly authorized by the user.
-
----
 
 ## 5. Permanent Dual-Agent Governance Charter
 

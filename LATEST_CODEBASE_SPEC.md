@@ -1,7 +1,7 @@
 # ChoreQuest -- Zero-Source Codebase Specification
 
-- **Generated (UTC)**: 2026-12-28T15:39:45Z
-- **Parent Repo HEAD**: `0ec040e`
+- **Generated (UTC)**: 2026-12-29T04:22:45Z
+- **Parent Repo HEAD**: `5f0e594`
 
 ## Section 1 -- Build, SDK & Dependency Manifests
 
@@ -290,8 +290,8 @@ include(":app")
 | `app/src/main/res/xml/file_paths.xml` | 5 |  |
 | `apps-script/weekly_rollover.gs` | 176 |  |
 | `build.gradle.kts` | 6 |  |
-| `docs/MASTER_ARCHITECTURE.md` | 99 |  |
-| `docs/project-state.json` | 29 |  |
+| `docs/MASTER_ARCHITECTURE.md` | 89 |  |
+| `docs/project-state.json` | 79 |  |
 | `gradle.properties` | 4 |  |
 | `gradle/wrapper/gradle-wrapper.properties` | 7 |  |
 | `PROJECT_CONTEXT.md` | 41 |  |
@@ -299,9 +299,9 @@ include(":app")
 | `README.md` | 32 |  |
 | `scripts/build_apk.ps1` | 20 |  |
 | `scripts/sync-gemini-spec.ps1` | 533 |  |
-| `scripts/verify-project-state.ps1` | 193 |  |
+| `scripts/verify-project-state.ps1` | 201 |  |
 | `settings.gradle.kts` | 18 |  |
-| `UPGRADE_BACKLOG.md` | 35 |  |
+| `UPGRADE_BACKLOG.md` | 40 |  |
 
 ## Section 3 -- Cross-File Dependency & Blast-Radius Index
 
