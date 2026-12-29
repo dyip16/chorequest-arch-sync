@@ -10,7 +10,7 @@ ChoreQuest is a native Android 1990s SNES / *Earthbound*-inspired family chore R
 
 Core functional capabilities:
 - **Quest Board & Task Reservations**: Kids claim chores with check-before-write reservation guards (`Quests` tab), weekly completion locks with idempotent Monday rollovers, seasonal chore filtering, and priority sorting (`WK BONUS`, `$ EARNED`, `TIME`).
-- **Parent Approval & Proof Verification**: Kids submit completed chores (with optional Drive-hosted proof photos); parents approve, auto-approve their own chores, or send chores back for redo.
+- **Parent Approval, Direct GP/XP Grants & Proof Verification**: Kids submit completed chores (with optional Drive-hosted proof photos); parents approve, auto-approve their own chores, send chores back for redo, or grant direct single/multi-member GP & XP bonuses (`SEND GP / XP`) with fresh-snapshot check-before-write concurrency guards and `GIFT-<UUID>` audit rows in `Submissions` (excluded from weekly chore counts, USD earnings, and battle queues).
 - **RPG Progression & Battles**: Post-approval monster encounters across 5 tiers, weekly cooperative Boss Raids, 64x64 pixel-art avatar customization, Level 10 Rebirth with XP carryover, and GP reward redemptions.
 - **Unified Financial Waterfall**: Earnings flow deterministically through Monthly Allotment -> Active Long-Term Goal -> `BankedNextMonth` surplus, with automatic 1st-of-month rollover, per-player Goal Request approval, and kid surplus allocation choices.
 - **Parent Notifications & OTA Updates**: Shared `Notifications` tab (`ACTIVE` -> `ARCHIVED` with 90-day auto-prune), ~15-minute `WorkManager` background polling (`ParentNotificationWorker`), and in-app Google Drive OTA APK updates (`AppUpdateManager` + `PackageReplacedReceiver`).
@@ -33,7 +33,8 @@ Core functional capabilities:
   - `io.coil-kt:coil-compose:2.7.0` for authenticated proof-photo rendering
   - `androidx.work:work-runtime-ktx:2.9.1` for periodic background Parent notifications
 - **Repository Directory Map & Source Baseline**:
-  - `app/src/main/java/com/family/chorequest/` (32 `.kt` source files across `audio/`, `data/`, `notifications/`, `pixel/`, `ui/`, `ui/components/`, `ui/screens/`, `updater/`)
+  - `app/src/main/java/com/family/chorequest/` (34 `.kt` source files across `audio/`, `data/`, `notifications/`, `pixel/`, `ui/`, `ui/components/`, `ui/screens/`, `updater/`, including modular companion `ui/ChoreQuestViewModelGrantsAndTickets.kt` and `ui/components/ParentGrantGpXpDialog.kt`)
+  - `app/src/test/java/com/family/chorequest/` (1 JUnit 4.13.2 unit-test file: `data/ParentGrantCalculationTest.kt`, 7 test cases)
   - `app/src/main/res/` (7 Android XML resource files)
   - `apps-script/weekly_rollover.gs` (157 lines, Google Apps Script helper)
   - `docs/` (`MASTER_ARCHITECTURE.md`, `project-state.json`)
@@ -47,7 +48,7 @@ Core functional capabilities:
 - **CLI Verification & Build Commands**:
   - Fast governance & security gate (`< 3s`, zero compiler build): `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/verify-project-state.ps1`
   - Architecture mirror publish: `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/sync-gemini-spec.ps1`
-  - Unit tests / lint: No JVM unit test suite (`app/src/test/`) is configured yet (`./gradlew testDebugUnitTest` / `lintDebug` can be added in a future backlog ticket).
+  - Unit tests & Kotlin compile: `testDebugUnitTest :app:compileDebugKotlin` via portable Gradle `8.7` + JDK `17` under `%LOCALAPPDATA%\ChoreQuestTools` (JUnit 4.13.2 suite in `app/src/test/`).
   - Manual APK build (run ONLY when explicitly requested, never during bootstrap/seeding): `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build_apk.ps1`
 
 ## 3. Hardware & OS Compatibility Locks

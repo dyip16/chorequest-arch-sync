@@ -1,7 +1,7 @@
 # ChoreQuest -- Commit & Governance Gate Feed
 
-- **Generated (UTC)**: 2026-12-29T04:22:45Z
-- **Parent Repo HEAD**: `5f0e5943058ec9bf9df8f8ecbc8d31ea31c4d67f`
+- **Generated (UTC)**: 2026-12-29T04:28:15Z
+- **Parent Repo HEAD**: `b37ed64903e89f7f19eb413615c1abe037552d85`
 
 ## Live Workspace Status (git status -sb)
 ```text
@@ -12,16 +12,34 @@
 ```text
 [PASS] docs/project-state.json encoding is UTF-8 without BOM
 [PASS] docs/project-state.json project metadata valid (ChoreQuest)
-[PASS] docs/project-state.json backlog schema valid (6 items: done=1, in_progress=0, todo=5)
+[PASS] docs/project-state.json backlog schema valid (6 items: done=2, in_progress=0, todo=4)
 [PASS] docs/MASTER_ARCHITECTURE.md exists and is UTF-8 without BOM
 [PASS] docs/MASTER_ARCHITECTURE.md has zero three-dash horizontal rule lines
 [PASS] All 3 scripts/*.ps1 files use UTF-8 with BOM and pure 7-bit ASCII
 [PASS] git ls-files clean: zero prohibited credential or keystore files tracked
 [PASS] Governance docs secret scan clean (zero raw GCP keys, OAuth secrets, or Client IDs)
-[PASS] All governance gates passed | Backlog summary: done=1 in_progress=0 todo=5
+[PASS] All governance gates passed | Backlog summary: done=2 in_progress=0 todo=4
 ```
 
 ## Rolling Last 20 Commits
+
+### b37ed64 (2026-12-28T23:28:05-05:00)
+**Subject**: feat(parent): implement direct GP & XP grant system (bl-004)
+
+```text
+ app/build.gradle.kts                               |   3 +
+ .../java/com/family/chorequest/MainActivity.kt     |   6 +
+ .../main/java/com/family/chorequest/data/Models.kt |  38 ++-
+ .../com/family/chorequest/data/SheetsRepository.kt |  92 ++++++
+ .../family/chorequest/ui/ChoreQuestViewModel.kt    |  22 +-
+ .../ui/ChoreQuestViewModelGrantsAndTickets.kt      | 138 +++++++++
+ .../ui/components/ParentGrantGpXpDialog.kt         | 328 +++++++++++++++++++++
+ .../chorequest/ui/screens/ParentApprovalScreen.kt  |  43 ++-
+ .../chorequest/data/ParentGrantCalculationTest.kt  | 178 +++++++++++
+ docs/MASTER_ARCHITECTURE.md                        |   7 +-
+ docs/project-state.json                            |   6 +-
+ 11 files changed, 844 insertions(+), 17 deletions(-)
+```
 
 ### 5f0e594 (2026-12-28T23:22:39-05:00)
 **Subject**: chore(backlog): seed bl-002..bl-006 future backlog specs in project-state.json
