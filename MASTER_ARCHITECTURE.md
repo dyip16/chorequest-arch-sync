@@ -2,7 +2,7 @@
 
 > **Repository**: Private Family Edition (`E:\Antigravity Projects\chorequest` -> `https://github.com/dyip16/chorequest.git`, branch `main`)
 > **Public Architecture Mirror**: Zero-source telemetry snapshot published via `scripts/sync-gemini-spec.ps1` to `https://github.com/dyip16/chorequest-arch-sync.git`
-> **Last Updated**: 2026-12-28 (`v0.14` / `versionCode = 14`)
+> **Last Updated**: 2026-12-29 (`v0.15` / `versionCode = 15`)
 
 ## 1. System Overview & Core Product Scope
 
@@ -25,7 +25,7 @@ Core functional capabilities:
   - `targetSdk = 35`
   - `minSdk = 26`
   - `applicationId = "com.family.chorequest"`
-  - `versionName = "0.14"` / `versionCode = 14` (strict 1-to-1 versioning rule)
+  - `versionName = "0.15"` / `versionCode = 15` (strict 1-to-1 versioning rule)
 - **Google Auth, Sheets & Drive Integration**:
   - `com.google.android.gms:play-services-auth:21.2.0` via native Android OS `AccountManager.newChooseAccountIntent("com.google")` + `GoogleAuthUtil.getToken` + `UserRecoverableAuthException` consent recovery (`spreadsheets` + `drive` OAuth2 scopes; zero hardcoded OAuth client IDs in source)
   - `com.squareup.okhttp3:okhttp:4.12.0` for direct Google Sheets API v4 & Google Drive API v3 REST calls

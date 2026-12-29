@@ -1,7 +1,7 @@
 # ChoreQuest -- Commit & Governance Gate Feed
 
-- **Generated (UTC)**: 2026-12-29T05:13:48Z
-- **Parent Repo HEAD**: `15222b40c52c408c6d04eeb1aac177dfcbb9e1de`
+- **Generated (UTC)**: 2026-12-29T05:16:31Z
+- **Parent Repo HEAD**: `ff3be9338cdb06b904d9ddae5645990ab8bbe452`
 
 ## Live Workspace Status (git status -sb)
 ```text
@@ -12,16 +12,29 @@
 ```text
 [PASS] docs/project-state.json encoding is UTF-8 without BOM
 [PASS] docs/project-state.json project metadata valid (ChoreQuest)
-[PASS] docs/project-state.json backlog schema valid (7 items: done=6, in_progress=0, todo=1)
+[PASS] docs/project-state.json backlog schema valid (7 items: done=7, in_progress=0, todo=0)
 [PASS] docs/MASTER_ARCHITECTURE.md exists and is UTF-8 without BOM
 [PASS] docs/MASTER_ARCHITECTURE.md has zero three-dash horizontal rule lines
 [PASS] All 3 scripts/*.ps1 files use UTF-8 with BOM and pure 7-bit ASCII
 [PASS] git ls-files clean: zero prohibited credential or keystore files tracked
 [PASS] Governance docs secret scan clean (zero raw GCP keys, OAuth secrets, or Client IDs)
-[PASS] All governance gates passed | Backlog summary: done=6 in_progress=0 todo=1
+[PASS] All governance gates passed | Backlog summary: done=7 in_progress=0 todo=0
 ```
 
 ## Rolling Last 20 Commits
+
+### ff3be93 (2026-12-29T00:16:26-05:00)
+**Subject**: Release v0.15 (versionCode 15): Parent GP/XP grants, Raid Ticket Vault, signed monthly earnings & Android 17 Pixel 6-10 readiness
+
+```text
+ PROJECT_CONTEXT.md          |  9 +++++----
+ PUBLIC_SYNC_LOG.md          | 13 +++++++++++++
+ UPGRADE_BACKLOG.md          | 19 ++++++++++---------
+ app/build.gradle.kts        |  4 ++--
+ docs/MASTER_ARCHITECTURE.md |  4 ++--
+ docs/project-state.json     |  8 ++++----
+ 6 files changed, 36 insertions(+), 21 deletions(-)
+```
 
 ### 15222b4 (2026-12-29T00:13:42-05:00)
 **Subject**: chore(backlog): seed bl-007 Release v0.15 cut and family APK build

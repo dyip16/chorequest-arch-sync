@@ -1,7 +1,7 @@
 # ChoreQuest -- Zero-Source Codebase Specification
 
-- **Generated (UTC)**: 2026-12-29T05:13:48Z
-- **Parent Repo HEAD**: `15222b4`
+- **Generated (UTC)**: 2026-12-29T05:16:31Z
+- **Parent Repo HEAD**: `ff3be93`
 
 ## Section 1 -- Build, SDK & Dependency Manifests
 
@@ -32,8 +32,8 @@ android {
         applicationId = "com.family.chorequest"
         minSdk = 26
         targetSdk = 35
-        versionCode = 14
-        versionName = "0.14"
+        versionCode = 15
+        versionName = "0.15"
 
         // Loaded from local.properties (gitignored) so live Sheet IDs never enter Git
         buildConfigField(
@@ -312,14 +312,14 @@ include(":app")
 | `docs/project-state.json` | 89 |  |
 | `gradle.properties` | 4 |  |
 | `gradle/wrapper/gradle-wrapper.properties` | 7 |  |
-| `PROJECT_CONTEXT.md` | 41 |  |
-| `PUBLIC_SYNC_LOG.md` | 77 |  |
+| `PROJECT_CONTEXT.md` | 42 |  |
+| `PUBLIC_SYNC_LOG.md` | 90 |  |
 | `README.md` | 32 |  |
 | `scripts/build_apk.ps1` | 20 |  |
 | `scripts/sync-gemini-spec.ps1` | 533 |  |
 | `scripts/verify-project-state.ps1` | 201 |  |
 | `settings.gradle.kts` | 18 |  |
-| `UPGRADE_BACKLOG.md` | 40 |  |
+| `UPGRADE_BACKLOG.md` | 41 |  |
 
 ## Section 3 -- Cross-File Dependency & Blast-Radius Index
 
