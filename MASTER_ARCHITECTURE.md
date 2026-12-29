@@ -11,7 +11,7 @@ ChoreQuest is a native Android 1990s SNES / *Earthbound*-inspired family chore R
 Core functional capabilities:
 - **Quest Board & Task Reservations**: Kids claim chores with check-before-write reservation guards (`Quests` tab), weekly completion locks with idempotent Monday rollovers, seasonal chore filtering, and priority sorting (`WK BONUS`, `$ EARNED`, `TIME`).
 - **Parent Approval, Direct GP/XP Grants & Proof Verification**: Kids submit completed chores (with optional Drive-hosted proof photos); parents approve, auto-approve their own chores, send chores back for redo, or grant direct single/multi-member GP & XP bonuses (`SEND GP / XP`) with fresh-snapshot check-before-write concurrency guards and `GIFT-<UUID>` audit rows in `Submissions` (excluded from weekly chore counts, USD earnings, and battle queues).
-- **RPG Progression & Battles**: Post-approval monster encounters across 5 tiers, weekly cooperative Boss Raids, 64x64 pixel-art avatar customization, Level 10 Rebirth with XP carryover, and GP reward redemptions.
+- **RPG Progression, Battles & Boss Raid Ticket Vault**: Post-approval monster encounters across 5 tiers, weekly cooperative Boss Raids (with optional attached `Bonus GP/XP per Kid` in `BossRaid!L2:M2`), an auto-healing `RaidTickets` sheet tab (`A1:M1`) that idempotently mints redeemable family loot tickets on boss defeat, weekly rollover, or manual boss reset (plus Parent backfill, kid `ASK TO REDEEM` alerts, Parent redemption with deferred/immediate GP/XP distribution, and collapsible redeemed trophy history), 64x64 pixel-art avatar customization, Level 10 Rebirth with XP carryover, and GP reward redemptions.
 - **Unified Financial Waterfall**: Earnings flow deterministically through Monthly Allotment -> Active Long-Term Goal -> `BankedNextMonth` surplus, with automatic 1st-of-month rollover, per-player Goal Request approval, and kid surplus allocation choices.
 - **Parent Notifications & OTA Updates**: Shared `Notifications` tab (`ACTIVE` -> `ARCHIVED` with 90-day auto-prune), ~15-minute `WorkManager` background polling (`ParentNotificationWorker`), and in-app Google Drive OTA APK updates (`AppUpdateManager` + `PackageReplacedReceiver`).
 
@@ -33,8 +33,8 @@ Core functional capabilities:
   - `io.coil-kt:coil-compose:2.7.0` for authenticated proof-photo rendering
   - `androidx.work:work-runtime-ktx:2.9.1` for periodic background Parent notifications
 - **Repository Directory Map & Source Baseline**:
-  - `app/src/main/java/com/family/chorequest/` (34 `.kt` source files across `audio/`, `data/`, `notifications/`, `pixel/`, `ui/`, `ui/components/`, `ui/screens/`, `updater/`, including modular companion `ui/ChoreQuestViewModelGrantsAndTickets.kt` and `ui/components/ParentGrantGpXpDialog.kt`)
-  - `app/src/test/java/com/family/chorequest/` (1 JUnit 4.13.2 unit-test file: `data/ParentGrantCalculationTest.kt`, 7 test cases)
+  - `app/src/main/java/com/family/chorequest/` (36 `.kt` source files across `audio/`, `data/`, `notifications/`, `pixel/`, `ui/`, `ui/components/`, `ui/screens/`, `updater/`, including modular companions `data/SheetsRepositoryRaidTickets.kt`, `ui/ChoreQuestViewModelGrantsAndTickets.kt`, `ui/components/ParentGrantGpXpDialog.kt`, and `ui/components/RaidTicketVaultComponents.kt`)
+  - `app/src/test/java/com/family/chorequest/` (2 JUnit 4.13.2 unit-test files: `data/ParentGrantCalculationTest.kt` [7 tests] and `data/RaidTicketCodecTest.kt` [6 tests]; 13 total test cases)
   - `app/src/main/res/` (7 Android XML resource files)
   - `apps-script/weekly_rollover.gs` (157 lines, Google Apps Script helper)
   - `docs/` (`MASTER_ARCHITECTURE.md`, `project-state.json`)

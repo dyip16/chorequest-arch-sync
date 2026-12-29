@@ -1,7 +1,7 @@
 # ChoreQuest -- Zero-Source Codebase Specification
 
-- **Generated (UTC)**: 2026-12-29T04:28:15Z
-- **Parent Repo HEAD**: `b37ed64`
+- **Generated (UTC)**: 2026-12-29T04:34:29Z
+- **Parent Repo HEAD**: `329be2c`
 
 ## Section 1 -- Build, SDK & Dependency Manifests
 
@@ -259,9 +259,10 @@ include(":app")
 | `app/src/main/java/com/family/chorequest/data/DemoData.kt` | 97 |  |
 | `app/src/main/java/com/family/chorequest/data/GoogleAuthManager.kt` | 115 |  |
 | `app/src/main/java/com/family/chorequest/data/LocalPrefs.kt` | 98 |  |
-| `app/src/main/java/com/family/chorequest/data/Models.kt` | 505 |  |
-| `app/src/main/java/com/family/chorequest/data/SheetsRepository.kt` | 1552 | [MONOLITH >800L] |
-| `app/src/main/java/com/family/chorequest/MainActivity.kt` | 719 |  |
+| `app/src/main/java/com/family/chorequest/data/Models.kt` | 540 |  |
+| `app/src/main/java/com/family/chorequest/data/SheetsRepository.kt` | 1607 | [MONOLITH >800L] |
+| `app/src/main/java/com/family/chorequest/data/SheetsRepositoryRaidTickets.kt` | 385 |  |
+| `app/src/main/java/com/family/chorequest/MainActivity.kt` | 747 |  |
 | `app/src/main/java/com/family/chorequest/notifications/ChoreReminderScheduler.kt` | 350 |  |
 | `app/src/main/java/com/family/chorequest/notifications/ParentNotificationWorker.kt` | 87 |  |
 | `app/src/main/java/com/family/chorequest/pixel/MonsterSpriteCanvas.kt` | 584 |  |
@@ -269,22 +270,23 @@ include(":app")
 | `app/src/main/java/com/family/chorequest/pixel/PixelCharacterCanvas.kt` | 1363 | [MONOLITH >800L] |
 | `app/src/main/java/com/family/chorequest/pixel/PixelIconCanvas.kt` | 124 |  |
 | `app/src/main/java/com/family/chorequest/pixel/PixelTheme.kt` | 320 |  |
-| `app/src/main/java/com/family/chorequest/ui/ChoreQuestViewModel.kt` | 2262 | [MONOLITH >800L] |
-| `app/src/main/java/com/family/chorequest/ui/ChoreQuestViewModelGrantsAndTickets.kt` | 138 |  |
+| `app/src/main/java/com/family/chorequest/ui/ChoreQuestViewModel.kt` | 2348 | [MONOLITH >800L] |
+| `app/src/main/java/com/family/chorequest/ui/ChoreQuestViewModelGrantsAndTickets.kt` | 446 |  |
 | `app/src/main/java/com/family/chorequest/ui/components/BossAttackPopupDialog.kt` | 211 |  |
 | `app/src/main/java/com/family/chorequest/ui/components/ColorWheelDialog.kt` | 263 |  |
 | `app/src/main/java/com/family/chorequest/ui/components/ErrorDialog.kt` | 152 |  |
 | `app/src/main/java/com/family/chorequest/ui/components/ParentGrantGpXpDialog.kt` | 328 |  |
 | `app/src/main/java/com/family/chorequest/ui/components/PlayerInfoDialog.kt` | 138 |  |
 | `app/src/main/java/com/family/chorequest/ui/components/QuestReturnedDialog.kt` | 160 |  |
+| `app/src/main/java/com/family/chorequest/ui/components/RaidTicketVaultComponents.kt` | 606 |  |
 | `app/src/main/java/com/family/chorequest/ui/components/SpotifyMiniPlayer.kt` | 227 |  |
 | `app/src/main/java/com/family/chorequest/ui/screens/ActiveChoreScreen.kt` | 378 |  |
 | `app/src/main/java/com/family/chorequest/ui/screens/CharacterCustomizerScreen.kt` | 431 |  |
 | `app/src/main/java/com/family/chorequest/ui/screens/MonsterBattleScreen.kt` | 203 |  |
 | `app/src/main/java/com/family/chorequest/ui/screens/MonsterTierSelectScreen.kt` | 162 |  |
-| `app/src/main/java/com/family/chorequest/ui/screens/ParentApprovalScreen.kt` | 912 | [MONOLITH >800L] |
+| `app/src/main/java/com/family/chorequest/ui/screens/ParentApprovalScreen.kt` | 1013 | [MONOLITH >800L] |
 | `app/src/main/java/com/family/chorequest/ui/screens/QuestBoardScreen.kt` | 722 |  |
-| `app/src/main/java/com/family/chorequest/ui/screens/StatusScreen.kt` | 917 | [MONOLITH >800L] |
+| `app/src/main/java/com/family/chorequest/ui/screens/StatusScreen.kt` | 933 | [MONOLITH >800L] |
 | `app/src/main/java/com/family/chorequest/updater/AppUpdateManager.kt` | 97 |  |
 | `app/src/main/res/drawable/ic_launcher_background.xml` | 7 |  |
 | `app/src/main/res/drawable/ic_launcher_foreground.xml` | 18 |  |
@@ -294,6 +296,7 @@ include(":app")
 | `app/src/main/res/values/themes.xml` | 7 |  |
 | `app/src/main/res/xml/file_paths.xml` | 5 |  |
 | `app/src/test/java/com/family/chorequest/data/ParentGrantCalculationTest.kt` | 178 |  |
+| `app/src/test/java/com/family/chorequest/data/RaidTicketCodecTest.kt` | 117 |  |
 | `apps-script/weekly_rollover.gs` | 176 |  |
 | `build.gradle.kts` | 6 |  |
 | `docs/MASTER_ARCHITECTURE.md` | 90 |  |
@@ -325,10 +328,12 @@ include(":app")
   - Inbound callers: `app/src/main/java/com/family/chorequest/notifications/ParentNotificationWorker.kt`, `app/src/main/java/com/family/chorequest/ui/ChoreQuestViewModel.kt`
 - `app/src/main/java/com/family/chorequest/data/LocalPrefs.kt` | outbound=0 | inbound=2
   - Inbound callers: `app/src/main/java/com/family/chorequest/notifications/ParentNotificationWorker.kt`, `app/src/main/java/com/family/chorequest/ui/ChoreQuestViewModel.kt`
-- `app/src/main/java/com/family/chorequest/data/Models.kt` | outbound=0 | inbound=18
-  - Inbound callers: `app/src/main/java/com/family/chorequest/MainActivity.kt`, `app/src/main/java/com/family/chorequest/notifications/ChoreReminderScheduler.kt`, `app/src/main/java/com/family/chorequest/notifications/ParentNotificationWorker.kt`, `app/src/main/java/com/family/chorequest/pixel/PixelCharacterCanvas.kt`, `app/src/main/java/com/family/chorequest/pixel/PixelIconCanvas.kt`, `app/src/main/java/com/family/chorequest/ui/ChoreQuestViewModel.kt`, `app/src/main/java/com/family/chorequest/ui/ChoreQuestViewModelGrantsAndTickets.kt`, `app/src/main/java/com/family/chorequest/ui/components/BossAttackPopupDialog.kt`, `app/src/main/java/com/family/chorequest/ui/components/ParentGrantGpXpDialog.kt`, `app/src/main/java/com/family/chorequest/ui/components/PlayerInfoDialog.kt`, `app/src/main/java/com/family/chorequest/ui/components/QuestReturnedDialog.kt`, `app/src/main/java/com/family/chorequest/ui/screens/ActiveChoreScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/CharacterCustomizerScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/MonsterBattleScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/MonsterTierSelectScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/ParentApprovalScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/QuestBoardScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/StatusScreen.kt`
+- `app/src/main/java/com/family/chorequest/data/Models.kt` | outbound=0 | inbound=19
+  - Inbound callers: `app/src/main/java/com/family/chorequest/MainActivity.kt`, `app/src/main/java/com/family/chorequest/notifications/ChoreReminderScheduler.kt`, `app/src/main/java/com/family/chorequest/notifications/ParentNotificationWorker.kt`, `app/src/main/java/com/family/chorequest/pixel/PixelCharacterCanvas.kt`, `app/src/main/java/com/family/chorequest/pixel/PixelIconCanvas.kt`, `app/src/main/java/com/family/chorequest/ui/ChoreQuestViewModel.kt`, `app/src/main/java/com/family/chorequest/ui/ChoreQuestViewModelGrantsAndTickets.kt`, `app/src/main/java/com/family/chorequest/ui/components/BossAttackPopupDialog.kt`, `app/src/main/java/com/family/chorequest/ui/components/ParentGrantGpXpDialog.kt`, `app/src/main/java/com/family/chorequest/ui/components/PlayerInfoDialog.kt`, `app/src/main/java/com/family/chorequest/ui/components/QuestReturnedDialog.kt`, `app/src/main/java/com/family/chorequest/ui/components/RaidTicketVaultComponents.kt`, `app/src/main/java/com/family/chorequest/ui/screens/ActiveChoreScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/CharacterCustomizerScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/MonsterBattleScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/MonsterTierSelectScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/ParentApprovalScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/QuestBoardScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/StatusScreen.kt`
 - `app/src/main/java/com/family/chorequest/data/SheetsRepository.kt` | outbound=0 | inbound=2
   - Inbound callers: `app/src/main/java/com/family/chorequest/notifications/ParentNotificationWorker.kt`, `app/src/main/java/com/family/chorequest/ui/ChoreQuestViewModel.kt`
+- `app/src/main/java/com/family/chorequest/data/SheetsRepositoryRaidTickets.kt` | outbound=0 | inbound=1
+  - Inbound callers: `app/src/main/java/com/family/chorequest/ui/ChoreQuestViewModelGrantsAndTickets.kt`
 - `app/src/main/java/com/family/chorequest/MainActivity.kt` | outbound=18 | inbound=2
   - Outbound: `app/src/main/java/com/family/chorequest/audio/SpotifyBridgeService.kt`, `app/src/main/java/com/family/chorequest/data/Models.kt`, `app/src/main/java/com/family/chorequest/pixel/PixelCharacterCanvas.kt`, `app/src/main/java/com/family/chorequest/pixel/PixelIconCanvas.kt`, `app/src/main/java/com/family/chorequest/pixel/PixelTheme.kt`, `app/src/main/java/com/family/chorequest/ui/ChoreQuestViewModel.kt`, `app/src/main/java/com/family/chorequest/ui/components/BossAttackPopupDialog.kt`, `app/src/main/java/com/family/chorequest/ui/components/ErrorDialog.kt`, `app/src/main/java/com/family/chorequest/ui/components/PlayerInfoDialog.kt`, `app/src/main/java/com/family/chorequest/ui/components/QuestReturnedDialog.kt`, `app/src/main/java/com/family/chorequest/ui/components/SpotifyMiniPlayer.kt`, `app/src/main/java/com/family/chorequest/ui/screens/ActiveChoreScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/CharacterCustomizerScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/MonsterBattleScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/MonsterTierSelectScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/ParentApprovalScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/QuestBoardScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/StatusScreen.kt`
   - Inbound callers: `app/src/main/java/com/family/chorequest/notifications/ChoreReminderScheduler.kt`, `app/src/main/java/com/family/chorequest/updater/AppUpdateManager.kt`
@@ -348,13 +353,13 @@ include(":app")
 - `app/src/main/java/com/family/chorequest/pixel/PixelIconCanvas.kt` | outbound=1 | inbound=2
   - Outbound: `app/src/main/java/com/family/chorequest/data/Models.kt`
   - Inbound callers: `app/src/main/java/com/family/chorequest/MainActivity.kt`, `app/src/main/java/com/family/chorequest/ui/screens/QuestBoardScreen.kt`
-- `app/src/main/java/com/family/chorequest/pixel/PixelTheme.kt` | outbound=0 | inbound=15
-  - Inbound callers: `app/src/main/java/com/family/chorequest/MainActivity.kt`, `app/src/main/java/com/family/chorequest/ui/components/BossAttackPopupDialog.kt`, `app/src/main/java/com/family/chorequest/ui/components/ColorWheelDialog.kt`, `app/src/main/java/com/family/chorequest/ui/components/ErrorDialog.kt`, `app/src/main/java/com/family/chorequest/ui/components/ParentGrantGpXpDialog.kt`, `app/src/main/java/com/family/chorequest/ui/components/PlayerInfoDialog.kt`, `app/src/main/java/com/family/chorequest/ui/components/QuestReturnedDialog.kt`, `app/src/main/java/com/family/chorequest/ui/components/SpotifyMiniPlayer.kt`, `app/src/main/java/com/family/chorequest/ui/screens/ActiveChoreScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/CharacterCustomizerScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/MonsterBattleScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/MonsterTierSelectScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/ParentApprovalScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/QuestBoardScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/StatusScreen.kt`
+- `app/src/main/java/com/family/chorequest/pixel/PixelTheme.kt` | outbound=0 | inbound=16
+  - Inbound callers: `app/src/main/java/com/family/chorequest/MainActivity.kt`, `app/src/main/java/com/family/chorequest/ui/components/BossAttackPopupDialog.kt`, `app/src/main/java/com/family/chorequest/ui/components/ColorWheelDialog.kt`, `app/src/main/java/com/family/chorequest/ui/components/ErrorDialog.kt`, `app/src/main/java/com/family/chorequest/ui/components/ParentGrantGpXpDialog.kt`, `app/src/main/java/com/family/chorequest/ui/components/PlayerInfoDialog.kt`, `app/src/main/java/com/family/chorequest/ui/components/QuestReturnedDialog.kt`, `app/src/main/java/com/family/chorequest/ui/components/RaidTicketVaultComponents.kt`, `app/src/main/java/com/family/chorequest/ui/components/SpotifyMiniPlayer.kt`, `app/src/main/java/com/family/chorequest/ui/screens/ActiveChoreScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/CharacterCustomizerScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/MonsterBattleScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/MonsterTierSelectScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/ParentApprovalScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/QuestBoardScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/StatusScreen.kt`
 - `app/src/main/java/com/family/chorequest/ui/ChoreQuestViewModel.kt` | outbound=10 | inbound=1
   - Outbound: `app/src/main/java/com/family/chorequest/audio/ChiptuneSfx.kt`, `app/src/main/java/com/family/chorequest/data/AppErrorHandler.kt`, `app/src/main/java/com/family/chorequest/data/DemoData.kt`, `app/src/main/java/com/family/chorequest/data/GoogleAuthManager.kt`, `app/src/main/java/com/family/chorequest/data/LocalPrefs.kt`, `app/src/main/java/com/family/chorequest/data/Models.kt`, `app/src/main/java/com/family/chorequest/data/SheetsRepository.kt`, `app/src/main/java/com/family/chorequest/notifications/ChoreReminderScheduler.kt`, `app/src/main/java/com/family/chorequest/notifications/ParentNotificationWorker.kt`, `app/src/main/java/com/family/chorequest/updater/AppUpdateManager.kt`
   - Inbound callers: `app/src/main/java/com/family/chorequest/MainActivity.kt`
-- `app/src/main/java/com/family/chorequest/ui/ChoreQuestViewModelGrantsAndTickets.kt` | outbound=2 | inbound=0
-  - Outbound: `app/src/main/java/com/family/chorequest/audio/ChiptuneSfx.kt`, `app/src/main/java/com/family/chorequest/data/Models.kt`
+- `app/src/main/java/com/family/chorequest/ui/ChoreQuestViewModelGrantsAndTickets.kt` | outbound=3 | inbound=0
+  - Outbound: `app/src/main/java/com/family/chorequest/audio/ChiptuneSfx.kt`, `app/src/main/java/com/family/chorequest/data/Models.kt`, `app/src/main/java/com/family/chorequest/data/SheetsRepositoryRaidTickets.kt`
 - `app/src/main/java/com/family/chorequest/ui/components/BossAttackPopupDialog.kt` | outbound=5 | inbound=1
   - Outbound: `app/src/main/java/com/family/chorequest/audio/ChiptuneSfx.kt`, `app/src/main/java/com/family/chorequest/data/Models.kt`, `app/src/main/java/com/family/chorequest/pixel/MonsterSpriteCanvas.kt`, `app/src/main/java/com/family/chorequest/pixel/PixelCharacterCanvas.kt`, `app/src/main/java/com/family/chorequest/pixel/PixelTheme.kt`
   - Inbound callers: `app/src/main/java/com/family/chorequest/MainActivity.kt`
@@ -373,6 +378,9 @@ include(":app")
 - `app/src/main/java/com/family/chorequest/ui/components/QuestReturnedDialog.kt` | outbound=2 | inbound=1
   - Outbound: `app/src/main/java/com/family/chorequest/data/Models.kt`, `app/src/main/java/com/family/chorequest/pixel/PixelTheme.kt`
   - Inbound callers: `app/src/main/java/com/family/chorequest/MainActivity.kt`
+- `app/src/main/java/com/family/chorequest/ui/components/RaidTicketVaultComponents.kt` | outbound=2 | inbound=2
+  - Outbound: `app/src/main/java/com/family/chorequest/data/Models.kt`, `app/src/main/java/com/family/chorequest/pixel/PixelTheme.kt`
+  - Inbound callers: `app/src/main/java/com/family/chorequest/ui/screens/ParentApprovalScreen.kt`, `app/src/main/java/com/family/chorequest/ui/screens/StatusScreen.kt`
 - `app/src/main/java/com/family/chorequest/ui/components/SpotifyMiniPlayer.kt` | outbound=2 | inbound=2
   - Outbound: `app/src/main/java/com/family/chorequest/audio/SpotifyBridgeService.kt`, `app/src/main/java/com/family/chorequest/pixel/PixelTheme.kt`
   - Inbound callers: `app/src/main/java/com/family/chorequest/MainActivity.kt`, `app/src/main/java/com/family/chorequest/ui/screens/ActiveChoreScreen.kt`
@@ -388,19 +396,20 @@ include(":app")
 - `app/src/main/java/com/family/chorequest/ui/screens/MonsterTierSelectScreen.kt` | outbound=2 | inbound=1
   - Outbound: `app/src/main/java/com/family/chorequest/data/Models.kt`, `app/src/main/java/com/family/chorequest/pixel/PixelTheme.kt`
   - Inbound callers: `app/src/main/java/com/family/chorequest/MainActivity.kt`
-- `app/src/main/java/com/family/chorequest/ui/screens/ParentApprovalScreen.kt` | outbound=5 | inbound=1
-  - Outbound: `app/src/main/java/com/family/chorequest/data/AppErrorHandler.kt`, `app/src/main/java/com/family/chorequest/data/Models.kt`, `app/src/main/java/com/family/chorequest/pixel/MonsterSpriteCanvas.kt`, `app/src/main/java/com/family/chorequest/pixel/PixelTheme.kt`, `app/src/main/java/com/family/chorequest/ui/components/ParentGrantGpXpDialog.kt`
+- `app/src/main/java/com/family/chorequest/ui/screens/ParentApprovalScreen.kt` | outbound=6 | inbound=1
+  - Outbound: `app/src/main/java/com/family/chorequest/data/AppErrorHandler.kt`, `app/src/main/java/com/family/chorequest/data/Models.kt`, `app/src/main/java/com/family/chorequest/pixel/MonsterSpriteCanvas.kt`, `app/src/main/java/com/family/chorequest/pixel/PixelTheme.kt`, `app/src/main/java/com/family/chorequest/ui/components/ParentGrantGpXpDialog.kt`, `app/src/main/java/com/family/chorequest/ui/components/RaidTicketVaultComponents.kt`
   - Inbound callers: `app/src/main/java/com/family/chorequest/MainActivity.kt`
 - `app/src/main/java/com/family/chorequest/ui/screens/QuestBoardScreen.kt` | outbound=4 | inbound=1
   - Outbound: `app/src/main/java/com/family/chorequest/data/Models.kt`, `app/src/main/java/com/family/chorequest/pixel/PixelCharacterCanvas.kt`, `app/src/main/java/com/family/chorequest/pixel/PixelIconCanvas.kt`, `app/src/main/java/com/family/chorequest/pixel/PixelTheme.kt`
   - Inbound callers: `app/src/main/java/com/family/chorequest/MainActivity.kt`
-- `app/src/main/java/com/family/chorequest/ui/screens/StatusScreen.kt` | outbound=5 | inbound=1
-  - Outbound: `app/src/main/java/com/family/chorequest/data/Models.kt`, `app/src/main/java/com/family/chorequest/pixel/MonsterSpriteCanvas.kt`, `app/src/main/java/com/family/chorequest/pixel/PixelBackgroundCanvas.kt`, `app/src/main/java/com/family/chorequest/pixel/PixelCharacterCanvas.kt`, `app/src/main/java/com/family/chorequest/pixel/PixelTheme.kt`
+- `app/src/main/java/com/family/chorequest/ui/screens/StatusScreen.kt` | outbound=6 | inbound=1
+  - Outbound: `app/src/main/java/com/family/chorequest/data/Models.kt`, `app/src/main/java/com/family/chorequest/pixel/MonsterSpriteCanvas.kt`, `app/src/main/java/com/family/chorequest/pixel/PixelBackgroundCanvas.kt`, `app/src/main/java/com/family/chorequest/pixel/PixelCharacterCanvas.kt`, `app/src/main/java/com/family/chorequest/pixel/PixelTheme.kt`, `app/src/main/java/com/family/chorequest/ui/components/RaidTicketVaultComponents.kt`
   - Inbound callers: `app/src/main/java/com/family/chorequest/MainActivity.kt`
 - `app/src/main/java/com/family/chorequest/updater/AppUpdateManager.kt` | outbound=2 | inbound=1
   - Outbound: `app/src/main/java/com/family/chorequest/MainActivity.kt`, `app/src/main/java/com/family/chorequest/notifications/ChoreReminderScheduler.kt`
   - Inbound callers: `app/src/main/java/com/family/chorequest/ui/ChoreQuestViewModel.kt`
 - `app/src/test/java/com/family/chorequest/data/ParentGrantCalculationTest.kt` | outbound=0 | inbound=0
+- `app/src/test/java/com/family/chorequest/data/RaidTicketCodecTest.kt` | outbound=0 | inbound=0
 
 ## Section 4 -- Public/Exported API & Signature Index (Zero Method Bodies)
 
@@ -528,7 +537,7 @@ fun getSavedGoogleEmail(): String =
 fun setSavedGoogleEmail(email: String)
 ```
 
-### `app/src/main/java/com/family/chorequest/data/Models.kt` (505 lines | package: `com.family.chorequest.data`)
+### `app/src/main/java/com/family/chorequest/data/Models.kt` (540 lines | package: `com.family.chorequest.data`)
 ```text
 enum class ChoreAnimationType
 enum class PlayerRole
@@ -687,6 +696,22 @@ val cashValueUsd: Double,
 val description: String
 val isCash: Boolean get() = type.equals("CASH", ignoreCase = true)
 val isGoalPaydown: Boolean
+enum class RaidTicketStatus
+data class BossRaidTicket(
+val sheetRow: Int,
+val ticketId: String,
+val createdAt: String,
+val weekOf: String,
+val bossName: String,
+val rewardTitle: String,
+val bonusGp: Int = 0,
+val bonusXp: Int = 0,
+val bonusDistributed: Boolean = false,
+val participants: String = "[REDACTED_LITERAL]",
+val status: RaidTicketStatus = RaidTicketStatus.AVAILABLE,
+val redeemedAt: String = "[REDACTED_LITERAL]",
+val redeemedBy: String = "[REDACTED_LITERAL]",
+val notes: String = "[REDACTED_LITERAL]"
 data class BossRaidState(
 val bossName: String,
 val maxHp: Int,
@@ -698,7 +723,9 @@ val weekOf: String,
 val lastHitId: String = "[REDACTED_LITERAL]",
 val lastAttacker: String = "[REDACTED_LITERAL]",
 val lastDamage: Int = 0,
-val lastQuestName: String = "[REDACTED_LITERAL]"
+val lastQuestName: String = "[REDACTED_LITERAL]",
+val bonusGp: Int = 0,
+val bonusXp: Int = 0
 val hpProgress: Float
 val isRaidAvailable: Boolean get() = active && !defeated && currentHp > 0
 data class BossHitEvent(
@@ -721,7 +748,8 @@ val submissions: List<Submission>,
 val config: AppConfig,
 val rewards: List<RedeemableReward> = emptyList(),
 val bossRaid: BossRaidState? = null,
-val notifications: List<ParentNotification> = emptyList()
+val notifications: List<ParentNotification> = emptyList(),
+val raidTickets: List<BossRaidTicket> = emptyList()
 data class ActiveBattle(
 val submission: Submission,
 val monster: Monster,
@@ -749,9 +777,12 @@ fun parseClaimDate(raw: String): java.time.LocalDate?
 fun summarizeForPlayer(
 ```
 
-### `app/src/main/java/com/family/chorequest/data/SheetsRepository.kt` (1552 lines | package: `com.family.chorequest.data`)
+### `app/src/main/java/com/family/chorequest/data/SheetsRepository.kt` (1607 lines | package: `com.family.chorequest.data`)
 ```text
 class SheetsRepository(
+internal val spreadsheetId: String = BuildConfig.SPREADSHEET_ID
+internal val json = Json
+internal val jsonMediaType = "[REDACTED_LITERAL]".toMediaType()
 suspend fun fetchSnapshot(accessToken: String): SpreadsheetSnapshot
 suspend fun ensureProofsFolder(accessToken: String, currentFolderId: String): String =
 suspend fun uploadProofPhoto(
@@ -781,9 +812,63 @@ val anyLeveledUp: Boolean
 suspend fun grantPlayerGpAndXp(
 suspend fun savePlayerProfile(
 suspend fun downloadApkFromDrive(
+internal fun executeGet(url: String, accessToken: String): String
+internal fun writeRange(accessToken: String, range: String, rows: List<List<Any>>)
+internal fun appendRow(accessToken: String, range: String, row: List<Any>)
+internal fun batchWrite(accessToken: String, updates: List<Pair<String, List<List<Any>>>>)
+internal fun executeRequest(req: Request): String
 ```
 
-### `app/src/main/java/com/family/chorequest/MainActivity.kt` (719 lines | package: `com.family.chorequest`)
+### `app/src/main/java/com/family/chorequest/data/SheetsRepositoryRaidTickets.kt` (385 lines | package: `com.family.chorequest.data`)
+```text
+object RaidTicketCodec
+const val SHEET_NAME = "[REDACTED_LITERAL]"
+const val HEADER_RANGE = "[REDACTED_LITERAL]"
+const val DATA_RANGE = "[REDACTED_LITERAL]"
+const val APPEND_RANGE = "[REDACTED_LITERAL]"
+val HEADER_ROW: List<String> = listOf(
+fun sanitizeBossSlug(bossName: String): String
+fun buildDeterministicTicketId(weekOf: String, bossName: String): String
+fun hasExistingTicketForRaid(
+fun sanitizeCellText(raw: String, maxLen: Int
+fun toSheetRow(ticket: BossRaidTicket): List<Any>
+fun parseRows(rows: List<List<String>>): List<BossRaidTicket>
+data class RedeemRaidTicketResult(
+val ticket: BossRaidTicket,
+val distributedTo: List<String> = emptyList(),
+val anyLeveledUp: Boolean = false
+suspend fun SheetsRepository.fetchRaidTicketsOrEmpty(accessToken: String): List<BossRaidTicket> =
+suspend fun SheetsRepository.ensureRaidTicketsSheet(accessToken: String)
+val existingHeader = runCatching
+suspend fun SheetsRepository.mintBossRaidTicketIfMissing(
+val cleanReward = rewardTitle.trim()
+val existing = fetchRaidTicketsOrEmpty(accessToken)
+val cleanWeek = weekOf.trim().ifEmpty
+val cleanBoss = bossName.trim().ifEmpty
+val ticket = BossRaidTicket(
+suspend fun SheetsRepository.createOrBackfillRaidTicket(
+val existing = fetchRaidTicketsOrEmpty(accessToken)
+val cleanWeek = weekOf.trim().ifEmpty
+val cleanBoss = bossName.trim().ifEmpty
+val cleanReward = rewardTitle.trim().ifEmpty
+val cleanRecipients = recipientNames.map
+var baseId = RaidTicketCodec.buildDeterministicTicketId(cleanWeek, cleanBoss)
+var distributed = false
+var distributedTo = emptyList<String>()
+var anyLeveledUp = false
+val ticket = BossRaidTicket(
+suspend fun SheetsRepository.redeemBossRaidTicket(
+val freshTickets = fetchRaidTicketsOrEmpty(accessToken)
+val liveTicket = freshTickets.firstOrNull
+var distributed = liveTicket.bonusDistributed
+var distributedTo = emptyList<String>()
+var anyLeveledUp = false
+val nowIso = Instant.now().toString()
+val mergedNotes = listOf(liveTicket.notes.trim(), notes.trim())
+val updated = liveTicket.copy(
+```
+
+### `app/src/main/java/com/family/chorequest/MainActivity.kt` (747 lines | package: `com.family.chorequest`)
 ```text
 class MainActivity : ComponentActivity()
 override fun onCreate(savedInstanceState: Bundle?)
@@ -955,7 +1040,7 @@ var tick by remember
 fun CrtScanlineOverlay(modifier: Modifier
 ```
 
-### `app/src/main/java/com/family/chorequest/ui/ChoreQuestViewModel.kt` (2262 lines | package: `com.family.chorequest.ui`)
+### `app/src/main/java/com/family/chorequest/ui/ChoreQuestViewModel.kt` (2348 lines | package: `com.family.chorequest.ui`)
 ```text
 enum class AppTab
 data class ChoreQuestUiState(
@@ -991,7 +1076,8 @@ val heroInitialSubTab: Int = 0, // 0=LOOK, 1=GEAR, 2=REWARDS
 val isDownloadingUpdate: Boolean = false,
 val updateStatusMessage: String? = null,
 val needsInstallPermission: Boolean = false,
-val isSubmittingGrant: Boolean = false
+val isSubmittingGrant: Boolean = false,
+val isSubmittingTicket: Boolean = false
 val isParent: Boolean get() = currentPlayer?.role == PlayerRole.PARENT
 val sessionComboMultiplier: Double
 val isBossRaidAvailable: Boolean
@@ -1061,7 +1147,7 @@ fun clearParentNotification(notification: ParentNotification)
 fun clearAllParentNotifications()
 fun forfeitRejectedSubmission(submission: Submission)
 fun rejectSubmission(submission: Submission, note: String
-fun updateBossRaid(bossName: String, maxHp: Int, reward: String)
+fun updateBossRaid(
 fun updateAvatar(newAvatar: AvatarConfig)
 fun saveAvatarToSheet()
 fun buyOrEquipItem(item: ShopItem)
@@ -1069,7 +1155,7 @@ fun performRebirth()
 fun redeemReward(reward: RedeemableReward)
 ```
 
-### `app/src/main/java/com/family/chorequest/ui/ChoreQuestViewModelGrantsAndTickets.kt` (138 lines | package: `com.family.chorequest.ui`)
+### `app/src/main/java/com/family/chorequest/ui/ChoreQuestViewModelGrantsAndTickets.kt` (446 lines | package: `com.family.chorequest.ui`)
 ```text
 fun ChoreQuestViewModel.grantGpAndXpToMembers(
 val state = uiStateMutable.value
@@ -1077,6 +1163,25 @@ val cleanTargets = recipientNames.map
 val cleanReason = reason.trim().ifEmpty
 val grantedBy = state.currentPlayer?.name ?: "Parent"
 val awardLabel = buildString
+fun ChoreQuestViewModel.askToRedeemRaidTicket(ticket: BossRaidTicket)
+val state = uiStateMutable.value
+val requester = state.currentPlayer?.name ?: "Adventurer"
+val title = "[REDACTED_LITERAL]"
+val bonusSuffix = buildString
+val body = "[REDACTED_LITERAL]"
+fun ChoreQuestViewModel.redeemRaidTicket(
+val state = uiStateMutable.value
+val redeemedBy = state.currentPlayer?.name ?: "Parent"
+val fallbackKids = state.snapshot?.players
+fun ChoreQuestViewModel.createOrBackfillBossRaidTicket(
+val state = uiStateMutable.value
+val cleanReward = rewardTitle.trim()
+val cleanBoss = bossName.trim().ifEmpty
+val cleanWeek = weekOf.trim().ifEmpty
+val safeGp = bonusGp.coerceAtLeast(0)
+val safeXp = bonusXp.coerceAtLeast(0)
+val cleanRecipients = recipientNames.map
+val createdBy = state.currentPlayer?.name ?: "Parent"
 ```
 
 ### `app/src/main/java/com/family/chorequest/ui/components/BossAttackPopupDialog.kt` (211 lines | package: `com.family.chorequest.ui.components`)
@@ -1138,6 +1243,34 @@ val flavor = LocalSnesFlavor.current
 val noteText = submission.parentNote.ifBlank
 val reviewer = submission.reviewedBy.ifBlank
 var confirmingForfeit by remember(submission.submissionId)
+```
+
+### `app/src/main/java/com/family/chorequest/ui/components/RaidTicketVaultComponents.kt` (606 lines | package: `com.family.chorequest.ui.components`)
+```text
+@Composable
+fun RaidTicketVaultCard(
+val availableTickets = remember(tickets)
+val redeemedTickets = remember(tickets)
+var showRedeemedHistory by remember
+var redeemingTicket by remember
+var redeemNote by remember
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun CreateBackfillRaidTicketDialog(
+val kids = remember(allPlayers)
+val defaultWeek = remember
+var bossName by remember
+var weekOf by remember
+var rewardTitle by remember
+var bonusGpText by remember
+var bonusXpText by remember
+var selectedNames by remember(kids)
+var distributeImmediately by remember
+var notes by remember
+val bonusGp = bonusGpText.toIntOrNull()?.coerceAtLeast(0) ?: 0
+val bonusXp = bonusXpText.toIntOrNull()?.coerceAtLeast(0) ?: 0
+val canSubmit = !isSubmitting && rewardTitle.trim().isNotEmpty()
+@Composable
 ```
 
 ### `app/src/main/java/com/family/chorequest/ui/components/SpotifyMiniPlayer.kt` (227 lines | package: `com.family.chorequest.ui.components`)
@@ -1214,7 +1347,7 @@ val accent: Color
 fun MonsterTierSelectScreen(
 ```
 
-### `app/src/main/java/com/family/chorequest/ui/screens/ParentApprovalScreen.kt` (912 lines | package: `com.family.chorequest.ui.screens`)
+### `app/src/main/java/com/family/chorequest/ui/screens/ParentApprovalScreen.kt` (1013 lines | package: `com.family.chorequest.ui.screens`)
 ```text
 @Composable
 fun ParentApprovalScreen(
@@ -1222,6 +1355,7 @@ val context = LocalContext.current
 val errorLogs by ErrorLogStore.logs.collectAsState()
 var showBossEditor by remember
 var showGrantDialog by remember
+var showCreateTicketDialog by remember
 var showErrorLog by remember
 var notifSubTab by remember
 var zoomedPhotoSub by remember
@@ -1230,6 +1364,9 @@ var rejectNote by remember
 var bossName by remember(bossRaid?.bossName)
 var bossHpText by remember(bossRaid?.maxHp)
 var bossReward by remember(bossRaid?.reward)
+var bossBonusGpText by remember(bossRaid?.bonusGp)
+var bossBonusXpText by remember(bossRaid?.bonusXp)
+var savePrevBossAsTicket by remember(bossRaid?.bossName, bossRaid?.weekOf, bossRaid?.defeated)
 ```
 
 ### `app/src/main/java/com/family/chorequest/ui/screens/QuestBoardScreen.kt` (722 lines | package: `com.family.chorequest.ui.screens`)
@@ -1259,7 +1396,7 @@ val borderColor = when
 val roomStripeColor = when
 ```
 
-### `app/src/main/java/com/family/chorequest/ui/screens/StatusScreen.kt` (917 lines | package: `com.family.chorequest.ui.screens`)
+### `app/src/main/java/com/family/chorequest/ui/screens/StatusScreen.kt` (933 lines | package: `com.family.chorequest.ui.screens`)
 ```text
 @Composable
 fun StatusScreen(
@@ -1301,5 +1438,16 @@ fun zeroGpAndZeroXp_throwsIllegalArgumentException()
 fun negativeGp_throwsIllegalArgumentException()
 fun negativeXp_throwsIllegalArgumentException()
 fun parentGrantSubmissions_areExcludedFromWeeklyChoreCountUsdAndBattleQueues()
+```
+
+### `app/src/test/java/com/family/chorequest/data/RaidTicketCodecTest.kt` (117 lines | package: `com.family.chorequest.data`)
+```text
+class RaidTicketCodecTest
+fun buildDeterministicTicketId_normalizesBossSlugAndWeek()
+fun hasExistingTicketForRaid_detectsDuplicateByWeekAndBossOrTicketId()
+fun toSheetRowAndParseRows_roundTripPreservesAllThirteenColumns()
+fun parseRows_skipsEmptyRowsAndDefaultsInvalidNumbers()
+fun sanitizeCellText_blocksFormulaInjectionAndPreservesSignedNumbers()
+fun raidTicketStatus_fromSheetValue_handlesAllStatesAndUnknownFallback()
 ```
 

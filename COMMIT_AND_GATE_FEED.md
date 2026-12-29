@@ -1,7 +1,7 @@
 # ChoreQuest -- Commit & Governance Gate Feed
 
-- **Generated (UTC)**: 2026-12-29T04:28:15Z
-- **Parent Repo HEAD**: `b37ed64903e89f7f19eb413615c1abe037552d85`
+- **Generated (UTC)**: 2026-12-29T04:34:29Z
+- **Parent Repo HEAD**: `329be2c350f3418260b21f377570134b4c2b5563`
 
 ## Live Workspace Status (git status -sb)
 ```text
@@ -12,16 +12,35 @@
 ```text
 [PASS] docs/project-state.json encoding is UTF-8 without BOM
 [PASS] docs/project-state.json project metadata valid (ChoreQuest)
-[PASS] docs/project-state.json backlog schema valid (6 items: done=2, in_progress=0, todo=4)
+[PASS] docs/project-state.json backlog schema valid (6 items: done=3, in_progress=0, todo=3)
 [PASS] docs/MASTER_ARCHITECTURE.md exists and is UTF-8 without BOM
 [PASS] docs/MASTER_ARCHITECTURE.md has zero three-dash horizontal rule lines
 [PASS] All 3 scripts/*.ps1 files use UTF-8 with BOM and pure 7-bit ASCII
 [PASS] git ls-files clean: zero prohibited credential or keystore files tracked
 [PASS] Governance docs secret scan clean (zero raw GCP keys, OAuth secrets, or Client IDs)
-[PASS] All governance gates passed | Backlog summary: done=2 in_progress=0 todo=4
+[PASS] All governance gates passed | Backlog summary: done=3 in_progress=0 todo=3
 ```
 
 ## Rolling Last 20 Commits
+
+### 329be2c (2026-12-28T23:34:24-05:00)
+**Subject**: feat(raid): implement Boss Raid redeemable ticket vault (bl-005)
+
+```text
+ .../java/com/family/chorequest/MainActivity.kt     |  30 +-
+ .../main/java/com/family/chorequest/data/Models.kt |  39 +-
+ .../com/family/chorequest/data/SheetsRepository.kt |  85 ++-
+ .../chorequest/data/SheetsRepositoryRaidTickets.kt | 385 +++++++++++++
+ .../family/chorequest/ui/ChoreQuestViewModel.kt    | 106 +++-
+ .../ui/ChoreQuestViewModelGrantsAndTickets.kt      | 308 +++++++++++
+ .../ui/components/RaidTicketVaultComponents.kt     | 606 +++++++++++++++++++++
+ .../chorequest/ui/screens/ParentApprovalScreen.kt  | 105 +++-
+ .../family/chorequest/ui/screens/StatusScreen.kt   |  16 +
+ .../family/chorequest/data/RaidTicketCodecTest.kt  | 117 ++++
+ docs/MASTER_ARCHITECTURE.md                        |   6 +-
+ docs/project-state.json                            |   4 +-
+ 12 files changed, 1772 insertions(+), 35 deletions(-)
+```
 
 ### b37ed64 (2026-12-28T23:28:05-05:00)
 **Subject**: feat(parent): implement direct GP & XP grant system (bl-004)
