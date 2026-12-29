@@ -1,7 +1,7 @@
 # ChoreQuest -- Zero-Source Codebase Specification
 
-- **Generated (UTC)**: 2026-12-29T04:47:01Z
-- **Parent Repo HEAD**: `2ab2b03`
+- **Generated (UTC)**: 2026-12-29T05:13:48Z
+- **Parent Repo HEAD**: `15222b4`
 
 ## Section 1 -- Build, SDK & Dependency Manifests
 
@@ -309,7 +309,7 @@ include(":app")
 | `apps-script/weekly_rollover.gs` | 176 |  |
 | `build.gradle.kts` | 6 |  |
 | `docs/MASTER_ARCHITECTURE.md` | 97 |  |
-| `docs/project-state.json` | 79 |  |
+| `docs/project-state.json` | 89 |  |
 | `gradle.properties` | 4 |  |
 | `gradle/wrapper/gradle-wrapper.properties` | 7 |  |
 | `PROJECT_CONTEXT.md` | 41 |  |
