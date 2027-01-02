@@ -1,7 +1,7 @@
 # ChoreQuest -- Zero-Source Codebase Specification
 
-- **Generated (UTC)**: 2026-12-29T05:16:31Z
-- **Parent Repo HEAD**: `ff3be93`
+- **Generated (UTC)**: 2027-01-02T02:56:05Z
+- **Parent Repo HEAD**: `1d963a2`
 
 ## Section 1 -- Build, SDK & Dependency Manifests
 
@@ -26,7 +26,7 @@ val spreadsheetId = localProps.getProperty("CHOREQUEST_SPREADSHEET_ID", "")
 
 android {
     namespace = "com.family.chorequest"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.family.chorequest"
@@ -209,6 +209,7 @@ org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8
 android.useAndroidX=true
 kotlin.code.style=official
 android.nonTransitiveRClass=true
+android.suppressUnsupportedCompileSdk=36
 ```
 
 ### `gradle/wrapper/gradle-wrapper.properties`
@@ -251,6 +252,7 @@ include(":app")
 
 | File Path | Lines | Flag |
 |---|---:|---|
+| `.agents/skills/publish-update/SKILL.md` | 49 |  |
 | `.gitignore` | 54 |  |
 | `app/build.gradle.kts` | 103 |  |
 | `app/proguard-rules.pro` | 16 |  |
@@ -310,7 +312,7 @@ include(":app")
 | `build.gradle.kts` | 6 |  |
 | `docs/MASTER_ARCHITECTURE.md` | 97 |  |
 | `docs/project-state.json` | 89 |  |
-| `gradle.properties` | 4 |  |
+| `gradle.properties` | 5 |  |
 | `gradle/wrapper/gradle-wrapper.properties` | 7 |  |
 | `PROJECT_CONTEXT.md` | 42 |  |
 | `PUBLIC_SYNC_LOG.md` | 90 |  |

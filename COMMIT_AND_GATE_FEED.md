@@ -1,7 +1,7 @@
 # ChoreQuest -- Commit & Governance Gate Feed
 
-- **Generated (UTC)**: 2026-12-29T05:16:31Z
-- **Parent Repo HEAD**: `ff3be9338cdb06b904d9ddae5645990ab8bbe452`
+- **Generated (UTC)**: 2027-01-02T02:56:05Z
+- **Parent Repo HEAD**: `1d963a25f4d975bdb8e4e62fb37454997d28e6bf`
 
 ## Live Workspace Status (git status -sb)
 ```text
@@ -22,6 +22,18 @@
 ```
 
 ## Rolling Last 20 Commits
+
+### 1d963a2 (2027-01-01T21:55:56-05:00)
+**Subject**: chore(housekeeping): bump compileSdk to 36 and commit publish-update skill
+
+```text
+ .agents/skills/publish-update/SKILL.md | 49 ++++++++++++++++++++++++++++++++++
+ app/build.gradle.kts                   |  2 +-
+ docs/MASTER_ARCHITECTURE.md            |  6 ++---
+ docs/project-state.json                |  4 +--
+ gradle.properties                      |  1 +
+ 5 files changed, 56 insertions(+), 6 deletions(-)
+```
 
 ### ff3be93 (2026-12-29T00:16:26-05:00)
 **Subject**: Release v0.15 (versionCode 15): Parent GP/XP grants, Raid Ticket Vault, signed monthly earnings & Android 17 Pixel 6-10 readiness
@@ -280,12 +292,5 @@
  apps-script/weekly_rollover.gs                     | 113 ++++++---
  scripts/build_apk.ps1                              |  20 ++
  16 files changed, 780 insertions(+), 354 deletions(-)
-```
-
-### 272672d (2026-12-21T09:15:18-05:00)
-**Subject**: chore: initial sanitized v0.8 baseline
-
-```text
-
 ```
 

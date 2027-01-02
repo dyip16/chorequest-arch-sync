@@ -2,7 +2,7 @@
 
 > **Repository**: Private Family Edition (`E:\Antigravity Projects\chorequest` -> `https://github.com/dyip16/chorequest.git`, branch `main`)
 > **Public Architecture Mirror**: Zero-source telemetry snapshot published via `scripts/sync-gemini-spec.ps1` to `https://github.com/dyip16/chorequest-arch-sync.git`
-> **Last Updated**: 2026-12-29 (`v0.15` / `versionCode = 15`)
+> **Last Updated**: 2027-01-01 (`v0.15` / `versionCode = 15`)
 
 ## 1. System Overview & Core Product Scope
 
@@ -21,7 +21,7 @@ Core functional capabilities:
 - **UI Framework**: Jetpack Compose (`androidx.compose:compose-bom:2024.09.00`, Material 3, Material Icons Extended, custom Compose `Canvas` pixel-art sprites and chiptune audio synthesis)
 - **Build System**: Gradle `8.7` (Kotlin DSL) + Android Gradle Plugin `8.5.2` (`android.useAndroidX=true`, `android.nonTransitiveRClass=true`)
 - **Current Android SDK Levels**:
-  - `compileSdk = 35`
+  - `compileSdk = 36` (`android.suppressUnsupportedCompileSdk=36` in `gradle.properties` for AGP 8.5.2 compatibility)
   - `targetSdk = 35`
   - `minSdk = 26`
   - `applicationId = "com.family.chorequest"`
@@ -53,7 +53,7 @@ Core functional capabilities:
 
 ## 3. Hardware & OS Compatibility Locks
 
-- **Target OS & Installed Local SDK Baseline**: **Android 17 compatibility** (`API 37` target readiness when SDK 36/37 are installed locally). Local SDK inspection under `%LOCALAPPDATA%\Android\Sdk\platforms` found `android-35` only, so `compileSdk = 35` / `targetSdk = 35` / `minSdk = 26` is preserved for offline Gradle compatibility until `android-36` is installed locally.
+- **Target OS & Installed Local SDK Baseline**: **Android 17 compatibility** (`API 37` target readiness). Local SDK platforms under `%LOCALAPPDATA%\Android\Sdk\platforms` include `android-35` and `android-36`, with `compileSdk = 36` / `targetSdk = 35` / `minSdk = 26`.
 - **Target Hardware Matrix**: Google **Pixel 6, 6a, 6 Pro, 7, 7a, 7 Pro, 8, 8a, 8 Pro, 9, 9a, 9 Pro / XL / Fold, and Pixel 10 series** (`arm64-v8a`, Tensor G1 through Tensor G5).
 - **16 KB ELF Page Alignment Readiness**: `app/build.gradle.kts` sets `packaging { jniLibs { useLegacyPackaging = false } }` for Pixel 8/9/10 Tensor G3-G5 & Android 15-17 16 KB page-size compliance.
 - **Display, Edge-to-Edge & Foldable/Multi-Window Invariants**:
